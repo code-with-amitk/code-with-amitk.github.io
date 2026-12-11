@@ -2,7 +2,7 @@
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>Signing / Digital Signatures</title>
+    <title>Signing, Digital Signatures, ECC, ECDSA, Ed25519, RSA</title>
     <link
       rel="canonical"
       href="https://code-with-amitk.github.io/Networking/OSI-Layers/Layer-3/Security/Signing.html"
@@ -73,25 +73,82 @@ h = (S pow(e))mod n   //Reciever calculate hash</code></pre>
       </p>
 
       <h3>2. RSA</h3>
+      <p>
+        Pads the hash and raises it to the power of your private key exponent
+        modulo N<br />
+        Signature = Hash<sup>d</sup>mod(N)
+      </p>
       <img
         src="/images/Security/RSA_Digital_Signature_Signing_Algo.png"
         alt="trie"
         style="width: 700px; height: 500px"
       />
 
-      <h3>2. ECDSA(ECLIPTIC CURVE DSA)</h3>
+      <h3>
+        <a
+          href="/Networking/OSI-Layers/Layer-3/Security/Encryption/Asymmetric.html#ec"
+          >3. Elliptic Curve Cryptography (ECC)</a
+        >
+        (y<sup>2</sup> = x<sup>3</sup> + ax +b)
+      </h3>
+
+      <p>2 methods for signing in ECC</p>
+      <table>
+        <tr>
+          <th></th>
+          <th>Ed25519 (Edwards-curve Digital Signature Algorithm)</th>
+          <th>ECDSA (Elliptic Curve Digital Signature Algorithm)</th>
+        </tr>
+        <tr>
+          <td>Used in openssh</td>
+          <td>Yes</td>
+          <td>no</td>
+        </tr>
+        <tr>
+          <td>faster, simpler safely</td>
+          <td>yes</td>
+          <td>No wrt Ed25519</td>
+        </tr>
+        <tr>
+          <td>Curve Type</td>
+          <td>
+            Weierstrass curves (e.g., NIST P-256, or secp256k1 used in Bitcoin)
+          </td>
+          <td>
+            Twisted Edwards curve (Curve25519), designed specifically for high
+            speed and side-channel resistance.
+          </td>
+        </tr>
+        <tr>
+          <td>Randomness (Nonce) Risk</td>
+          <td>brand-new, truly random number (k)</td>
+          <td>Deterministic</td>
+        </tr>
+      </table>
       <p>
-        Variant of DSA which uses ECC. Suppose Alice wants to sends signed
-        message to Bob.
+        while both rely on Elliptic Curve Cryptography (ECC), they use different
+        mathematical formulas, different curve shapes, and handle randomness
+        very differently.
+      </p>
+
+      <h4>3a. Ed25519</h4>
+
+      <h4>3b. ECDSA</h4>
+      <p>
+        Suppose Alice wants to sends signed message to Bob agreed upon curve
+        (y<sup>2</sup> = x<sup>3</sup> + 2x + 2) (mod17)
       </p>
 
       <pre><code class="language-css">
+Combines the hash, your private key, and a random number in an elliptic curve equation 
+to output two numbers (R and s) that form the signature.
+
 Step-1: Both agree on Curve parameters.(CURVE,G,n)
-  CURVE: equation to be used. ECC(y2 = x3 + ax +b) Alice and bob chooses curve(y2 = x3 + 7)
+  CURVE: Alice and bob chooses curve(y2 = x3 + 2x + 2)
   G(Base point): (x0,y0) on chosen curve (y2 = x3 + 7)
   n(Prime No): Multiplier of G. n X G = O. O is identity element.
 
-Step-2-n: Alice Signs message and sends Signature (r,s) //Since ECDSA sends pair as public key
+Step-2-n: Alice Signs message and sends Signature (r,s)
     </code></pre>
     </article>
 

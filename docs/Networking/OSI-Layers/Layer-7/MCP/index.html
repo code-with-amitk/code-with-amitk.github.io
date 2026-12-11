@@ -3,9 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <title>MCP</title>
-    <link rel="canonical" href="https://code-with-amitk.github.io/Networking/OSI-Layers/Layer-7/MCP" />
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Networking/OSI-Layers/Layer-7/MCP"
+    />
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/prism.css" />
+    <link rel="stylesheet" href="/css/mermaid.css" />
   </head>
 
   <body>
@@ -53,164 +57,86 @@
     <article style="margin-left: 200px">
       <h1 id="mcp">MCP(Model Context Protocol)</h1>
       <p>
-        <b>What?</b> It is the opensource standard way how AI agents(like claude
-        CLI) interacts & gets information from outside world(eg: github, google
-        drive, postgres db reader etc)<br />
+        <b>What?</b> It is the opensource standard way how AI agents/MCP
+        Client(like claude CLI) interacts with MCP server, which gets
+        information from outside world(eg: github, google drive, postgres db
+        reader etc) & returns to MCP Client.<br />
 
-        <b>Client Server Architecture:</b> AI Agent(eg: Claude CLI) acts as the
-        client, and the service provider(eg: postgres DB reader) act as the
-        server.<br />
-
-        <b>Communication:</b> Client and server uses Server-Sent Events (SSE) or
-        WebSockets over HTTP and uses HTTPS (SSL/TLS) to encrypt the JSON-RPC
-        messages.<br />
-
-        <b>MCP is Opensource/Vendor Agnostic:</b> That means any agent can use
-        MCP to interact with MCP server and access tools/services
+        MCP can use HTTP/1.1 or HTTP/2 .<br />
+        MCP server exposes a single MCP endpoint (/mcp, e.g
+        https://example.com/mcp) that accepts HTTP POST requests carrying
+        JSON-RPC 2.0 messages.<br />
+        MCP server can expose multiple tools/capabilities(Eg: hello, weather,
+        search) Those are JSON-RPC tool names inside params.name of a
+        tools/call<br />
+        Legacy Spec(2025-11-25) mandates MCP-Client to send Initialize Request
+        first, wait for the server's response, but recent Spec(2026-07-28)
+        removed the mandatory Initialize Request.
       </p>
-        <pre><code>
-Claude-MCP-Client ---------|
-                          MCP-Server &lt;--&gt; postgres-DB-reader
-Cursor-MCP-Client ---------|
+      <pre><code>
+MCP-Client(Claude) &lt;-------------&gt;     MCP-Server       &lt;--&gt;       postgres-DB-reader
         </code></pre>
-
-        <p>
-        <b>MCP Message Format:</b> MCP always sends JSON-RPC with specific feilds (eg: method,
-        params, id etc)
-        </p>
-        <pre><code class="language-css">
-POST /mcp/v1/tools/call HTTP/1.1
-Host: mcpserver.com
-Content-Type: application/json
-Authorization: Bearer &lt;AI_Platform_JWT&gt;
-User-Agent: AI-Assistant-Client/1.0
-
-{
-  "jsonrpc": "2.0",
-  "method": "tools/call",
-  "params": {
-    "name": "fetch_webpage",
-    "arguments": {
-      "url": "http://www.google.com/"
-    }
-  },
-  "id": 42
-}
-        </code></pre>
-        
-        <p>
-        <b>How MCP Client Authenticate to Server?</b> if human user want to
-        access any service then they provide password, but for AI agent
-        authenticate using OAuth.
-        </p>
-        <pre><code class="language-css">
-  Machine-1                  Machine-2                   Machine-3
-Client(claude cli)          (Auth Server)             (Resource Server)
-               ---- GET www.google.com --------------------&gt;
-               &lt;- 401 Unauthorized Challenge -----------
-
-               -- Authenticate -----&gt;
-      my client_id: https://claude.ai/mcp-metadata.json
-                                - Fetch public key &gt; claude.ai
-                                &lt;--- Public key -------
-                            Verify Signature
-
-               --- GET google.com Authorization Header: JWT --&gt;
-        </code></pre>
-
-
-      <h2><a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization">MCP Authorization</a></h2>
-      <p>
-        OAuth for HTTP/SSE client,server.<br>
-        None for STDIO
-      </p>
 
       <h2 id="me">Message Exchange</h2>
-      <p>
-        <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#session-management">Packet Exchange</a>
-      </p>
-
       <table>
         <tr>
           <td>
-      <pre class="puml" visibility: hidden>
-@startuml
-title MCP Client-Server Sequence Diagram
+            <b>Spec (2026-07-28) & Later</b>
+            <div class="mermaid-wrap">
+              <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Client as MCP Client
+    participant Server as MCP Server (/mcp)
 
-participant "MCP Client" as Client
-participant "MCP Server" as Server
+    Note over Client: Prior to version(2026-07-28),<br>1st Request has to be Initialize<br>But now can be anything
+    Note over Client: 1. Get all tools exposed by server<br><br>tools/list
+    Client->>Server: POST /mcp HTTP/2<br/>{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}
+    Server-->>Client: 200 OK<br/>{"jsonrpc":"2.0","id":1,"result":{"tools":[<br>{"name":"weather","description":".","inputSchema":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"]}},<br>{"name":"hello","description":.","inputSchema":{"type":"object","properties":{"name":{"type":"string"}},"required":["name"]}}<br>]}}
 
-== Connection Setup ==
-Client <-> Server: HTTP 3 Way Handshake
-Server <-> Client: TLS Tunnel established
+    Note over Client: 2. Call "weather" tool<br><br>tools/call
+    Client->>Server: POST /mcp HTTP/2<br/>{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"weather","arguments":{"city":"Ghaziabad"}}}
+    Server-->>Client: 200 OK HTTP/2<br/>{"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"Ghaziabad: 26°C, sunny"}]}}
 
-== Initialize Handshake (id=1) ==
-note over Client: Client Advertises its Capabilities
-Client -> Server: POST /jsonrpc\nHost: mcp-server.example.com \nContent-Type: application/json\nMCP-Protocol-Version: 2025-11-25\nMCP-Session-Id: uuid\n initialize (id=1)\n{\n  "jsonrpc": "2.0",\n  "id": 1,\n  "method": "initialize",\n  "params": {\n    "protocolVersion": "2024-11-05",\n    "capabilities": {\n      "roots": {"listChanged": false}\n    },\n    "clientInfo": {"name": "Test", "version": "0.1.0"}\n  }\n}
-
-note over Server: Server advertises its capabilities
-Server -> Client: POST /jsonrpc\nHost: mcp-client.example.com \nContent-Type: application/json\nMCP-Protocol-Version: 2025-11-25\nMCP-Session-Id: uuid\n Response (id=1)\n{\n  "jsonrpc": "2.0",\n  "id": 1,\n  "result": {\n    "protocolVersion": "2024-11-05",\n    "capabilities": {\n      "tools": {"listChanged": false},\n      "resources": {"listChanged": false},\n      "prompts": {"listChanged": false}\n    },\n    "serverInfo": {"name": "Srv", "version": "0.1.0"}\n  }\n}
-
-note over Client: Client saves Server's Capabilites\nClient responds Initialized
-Client -> Server: POST /jsonrpc\nHost: mcp-server.example.com \nContent-Type: application/json\nMCP-Protocol-Version: 2025-11-25\nMCP-Session-Id: uuid\nnotifications/initialized\n{\n  "jsonrpc": "2.0",\n  "method": "notifications/initialized"\n}
-
-== Tools & Resource Discovery (id=2) ==
-note over Client: Client asks Tools List
-Client -> Server: POST /jsonrpc\nHost: mcp-server.example.com\nMCP-Protocol-Version: 2025-11-25\nMCP-Session-Id: uuid \nContent-Type: application/json\ntools/list (id=2)\n{\n  "jsonrpc": "2.0",\n  "id": 2,\n  "method": "tools/list"\n}
-
-note over Server: Server provides Tools List
-Server --> Client: POST /jsonrpc\nHost: mcp-client.example.com\nMCP-Protocol-Version: 2025-11-25\nMCP-Session-Id: uuid \nContent-Type: application/json\nresult (id=2)\n{\n  "jsonrpc": "2.0",\n  "id": 2,\n  "result": {\n    "tools": [\n      {"name": "add", "inputSchema": {"type": "object", "properties": {"a", "b"}}},\n      {"name": "echo", "inputSchema": {"type": "object", "properties": {"type": "string"}}}\n    ]\n  }\n}
-
-== Tools Invocation (id=3) ==
-note over Client: Client invokes the Tool
-Client -> Server: POST /jsonrpc\nHost: mcp-server.example.com\nMCP-Protocol-Version: 2025-11-25\nMCP-Session-Id: uuid \nContent-Type: application/json\ntools/call (id=3)\n{\n  "jsonrpc": "2.0",\n  "id": 3,\n  "method": "tools/call",\n  "params": {\n    "name": "add",\n    "arguments": {"a": 2, "b": 3}\n  }\n}
-
-note over Server: Server provides invocation result
-Server --> Client: POST /jsonrpc\nHost: mcp-client.example.com\nMCP-Protocol-Version: 2025-11-25\nMCP-Session-Id: uuid \nContent-Type: application/json\nresult (id=3)\n{\n  "jsonrpc": "2.0",\n  "id": 3,\n  "result": {\n    "content": [\n      {"type": "text", "text": "2+3 = 5"}\n    ]\n  }\n}
-
-@enduml
-      </pre>
-            <img
-              src="//www.plantuml.com/plantuml/png/pLPDR-Cs4BthLmnqw0SQEVweBqPTf70ECP2YHYoqXxe7cfhOJ2XI5IaZQU7_lloWbyuADfJi8iWbOiYPn-5xCm--KfhKkYbvefdc2B_F5Z3Z38NEbbZli8Ob_jkWe0ZNZ6ngKYP9PJ8OPHKH6jAOa09HOTaEyM0s92oJP3g5cHG2gMPIc5tTL32T9Xu1Vib-3P4JkCdp1OpWB_8CDqGKQaiUCV67BiwdJ22_NKBU64WEg3HPSwQsMBYRve9fHZZx3oC4_C2AwU17UwcG6a5Ql80Lll1ROJOrKwY0QVCyKf4rumOBrQ7Ieq8NVonpk7nGKjGLNOaRgGnIIQjCkO0UFf6oujYZieILCA_NbkZykS89aAhYZ19BXaDO2SDRjgYbbbJox4-ibJcQmB0_76U3GJOS-uWbAdkGpOi9D0qhLW9OVAn_uahyRxOX3PMb4qY7lNvwuJPPOVuV-7M9UYiBUnunGfYHb9JA73aekn5A2vNP95FRpxQs_jWa-IWQ6Ol9zg2MKhkTrCYaPriYDcXllYTSuTw7xJ-ZEAhdubww345AjFVbg7Hw0Uakbj3l3SpBNBxviq-Yj0ULmXV8IscF2pqqL-ojqzBwqjvBsZjKbHJgrSBMg1gklvrwMaf-MhsGxk-LJKsnIwmfgQowzuIVgLPFBEjTrvPeJRiYEpmOrFT7quvg9K98xGGer96Z51_M2OJKx3v0gKiMApxRDz44JkQdbaVhgxdj0_WExeBESCqKjTG-kmuTddTNeXvLWBXbIdyTZs-bgGF_hjilRK_wLtMOk-6NN4QCzBmlcJ7OiG9V41EEikw6z4xCU5zv7IijDufsylV13E8yawAmyyn4rUWbtM99tBXhKv0zbki7fDf66DugQ-Z1QuZTMwVx_VwY3OfqAz-06WEKhfdOM7GF_azmb-Efc8kTz6GvVaRdPu6Pw4TKeBVeyZ_uC532kNzM1zb7xM4uO9puTV5I_h17warJej07WSrphCRsWk3ktGQBHM5y9txq-NejqQtvelwQumcBlQpnoRHw-5hCdqOmXN7QRkqh54LJyay0"
-              alt="plantuml"
-              style="width: 700px; height: 1500px"
-            />
+    Note over Client: 3. Call "hello" tool<br><br>tools/call
+    Client->>Server: POST /mcp HTTP/2<br/>{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"hello","arguments":{"name":"Aarav"}}}
+    Server-->>Client: 200 OK HTTP/2<br/>{"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"Hello, Aarav!"}]}}
+          </pre>
+            </div>
           </td>
           <td>
-            <pre><code class="language-css">
-AI Client                 MCP Server
-   ------Initialize Request--&gt;
-   &lt;------Initialize Result--
-   ------Tools List--&gt;
-   &lt;------Tools List Result--
-   ------Tool Call{bash}--&gt;
-   &lt;--Tool Call Result {"text":..} --
-            </code></pre>
-            <dt>
+            <b>Before Spec(2026-07-28):</b> Initialize Request is Mandatory 1st
+            request<br />
+            <div class="mermaid-wrap">
+              <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor Client as MCP Client
+    participant Server as MCP Server (/mcp)
 
-              <b>All Methods are POST because:</b> JSON-RPC 2.0 standard requires POST for all calls. Even though it's advertising capabilities, it's still a request expecting a response.
-              <br><br>
+    Note over Client: 1. 1st Method has to be Initialize<br>Client provides its capabilities
+    Client->>Server: POST /mcp HTTP/2<br/>{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"mcp-client","version":"1.0.0"}}}
+    
+    Note over Server: Server responds with his capabilities
+    Server-->>Client: 200 OK (Mcp-Session-Id: sess-123)<br/>{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{}},"serverInfo":{"name":"mcp-server","version":"1.0.0"}}}
 
-              - Initialize Handshake <br />
-              (Both sides exchange protocolVersion, advertise Capabilities)
-              -<br />
-              C-&gt;S initialize (id=1) Request<br />
-              S-&gt;C result for id=1 (protocolVersion, capabilities, serverInfo)
-              Response<br />
-              C-&gt;S Initialized. notification<br /><br />
+    Note over Client: 2. Client confirms initialization complete (notification, no id)
+    Client->>Server: POST /mcp HTTP/2 (Mcp-Session-Id: sess-123)<br/>{"jsonrpc":"2.0","method":"notifications/initialized"}
+    Server-->>Client: 202 Accepted
 
-              --------- Tools & Resouce Discovery ------------<br />
-              C-&gt;S tools/list (id=2) Reqeuest<br />
-              S-&gt;C result for id=2 (tools list for inputs) Response<br /><br />
+    Note over Client: 3. Get all tools exposed by server (tools/list)
+    Client->>Server: POST /mcp HTTP/2<br/>{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+    Server-->>Client: 200 OK<br/>{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"weather","description":".","inputSchema":{"type":"object","properties":{"city":{"type":"string"}},"required":["city"]}},<br>{"name":"hello","description":"Greet a user","inputSchema":{"type":"object","properties":{"name":{"type":"string"}},"required":["name"]}<br>}]}}
 
-              ------- Tools Invocation -------------<br />
-              C-&gt;S tools/call add(2,3) (id=3) Reqeust<br />
-              S-&gt;C result for id=3 Response<br />
-              C-&gt;S resources/list (id=5) Request<br />
-              S-&gt;C result for id=5 Response<br />
-              C-&gt;S resouces/read (id=6) Request<br />
-              S-&gt;C result for id=6 Response
-            </dt>
+    Note over Client: 4. Call "weather" tool (tools/call)
+    Client->>Server: POST /mcp HTTP/2<br/>{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"weather","arguments":{"city":"Ghaziabad"}}}
+    Server-->>Client: 200 OK HTTP/2<br/>{"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"Ghaziabad: 26°C, sunny"}]}}
+
+    Note over Client: 5. Call "hello" tool (tools/call)
+    Client->>Server: POST /mcp HTTP/2<br/>{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"hello","arguments":{"name":"Aarav"}}}
+    Server-->>Client: 200 OK HTTP/2<br/>{"jsonrpc":"2.0","id":4,"result":{"content":[{"type":"text","text":"Hello, Aarav!"}]}}
+            </pre>
+            </div>
           </td>
         </tr>
       </table>
@@ -246,25 +172,37 @@ AI Client                 MCP Server
         </tr>
         <tr>
           <td>Authorization</td>
-          <td>Implementations using an STDIO transport SHOULD NOT follow this any protocol for authorization,
-            and instead retrieve credentials from the environment.</td>
+          <td>
+            Implementations using an STDIO transport SHOULD NOT follow this any
+            protocol for authorization, and instead retrieve credentials from
+            the environment.
+          </td>
           <td>OAuth recent standard</td>
         </tr>
       </table>
       <h3>Fields in Header</h3>
       <p>
-        <b>Session Id (non mandatory):</b> <br>
-        - Client can send MCP-Session-Id in initialization message, by including it in HTTP 
-        header, if server support Session Id, it will return in Initialization response and client should use
-        it in all subsequent HTTP requests.<br>
-        - if server does not support MCP-Session-Id, it should respond without MCP-Session-Id with HTTP 400 Bad response<br>
+        <b>Session Id (non mandatory):</b> <br />
+        - Client can send MCP-Session-Id in initialization message, by including
+        it in HTTP header, if server support Session Id, it will return in
+        Initialization response and client should use it in all subsequent HTTP
+        requests.<br />
+        - if server does not support MCP-Session-Id, it should respond without
+        MCP-Session-Id with HTTP 400 Bad response<br />
 
-        <b>Protocol Version Header (non mandatory):</b><br>
-        - If using HTTP, the client MUST include the MCP-Protocol-Version: protocol-version HTTP header on all subsequent requests to the MCP server.
-        MCP server to respond based on the MCP protocol version. For example: MCP-Protocol-Version: 2025-11-25<br>
-        - if protocol version is not sent, server SHOULD assume protocol version 2025-03-26. If the server receives a request with an invalid or 
-        unsupported MCP-Protocol-Version, it MUST respond with 400 Bad Request.<br>
-        <font color="blue">We can use these(MCP-Session-Id, MCP-Protocol-Version) as strong hints, but not sufficient to detect MCP traffic</font>
+        <b>Protocol Version Header (non mandatory):</b><br />
+        - If using HTTP, the client MUST include the MCP-Protocol-Version:
+        protocol-version HTTP header on all subsequent requests to the MCP
+        server. MCP server to respond based on the MCP protocol version. For
+        example: MCP-Protocol-Version: 2025-11-25<br />
+        - if protocol version is not sent, server SHOULD assume protocol version
+        2025-03-26. If the server receives a request with an invalid or
+        unsupported MCP-Protocol-Version, it MUST respond with 400 Bad
+        Request.<br />
+        <font color="blue"
+          >We can use these(MCP-Session-Id, MCP-Protocol-Version) as strong
+          hints, but not sufficient to detect MCP traffic</font
+        >
       </p>
 
       <h2 id="vs">MCP vs HTTP</h2>
@@ -309,7 +247,13 @@ User-Agent: AI-Assistant-Client/1.0
             <table>
               <tr>
                 <td>Host</td>
-                <td>HTTP <a href="/Networking/OSI-Layers/Layer-7/HTTP/HTTP%20Headers.html">Host header</a>, often present</td>
+                <td>
+                  HTTP
+                  <a
+                    href="/Networking/OSI-Layers/Layer-7/HTTP/HTTP%20Headers.html"
+                    >Host header</a
+                  >, often present
+                </td>
               </tr>
               <tr>
                 <td>Content-Type</td>
@@ -455,10 +399,10 @@ Authorization: Bearer token
       </table>
 
       <h2 id="questions">Questions</h2>
-        <p>
+      <p>
         <b
-          >1. Can existing tools(old postgres DB reader) talk over MCP directly, or
-          do they need an update?</b
+          >1. Can existing tools(old postgres DB reader) talk over MCP directly,
+          or do they need an update?</b
         ><br />
         &ensp; They would need to be updated since every MCP server need to
         expose some new endpoint eg: tools/list, execute_query.<br />
@@ -466,7 +410,7 @@ Authorization: Bearer token
         endpoint(execute_query) which accepts the JSON-RPC payload, translates
         it into an actual SQL query, executes it against the database, and
         reformats the tabular SQL rows back into clean text/JSON for the AI
-        model.<br /><br>
+        model.<br /><br />
 
         <b
           >2. Why couldn't we use an existing RPC protocol (like gRPC or
@@ -476,9 +420,9 @@ Authorization: Bearer token
         RPC protocols.<br />
         &ensp; AI agent converts generic prompts to REST endpoint calls(eg:
         code-review) and use these endpoints to perform the tasks
-        <br><br>
+        <br /><br />
 
-        <b>3. What would surely present in MCP Request</b><br>
+        <b>3. What would surely present in MCP Request</b><br />
         This is high probability that these fields would be present in MCP
         request:<br />
         &ensp; 1. Method / Operation type: tools/call, action:invoke, op:call<br />
@@ -486,24 +430,27 @@ Authorization: Bearer token
         &emsp; Capability Identifier(name in params)<br />
         &emsp; Sensitive Payload Data(URLs, SQL, file paths, prompts, shell
         commands, repo names)
-
       </p>
 
       <h1 id="terms">Terms</h1>
       <h3 id="server">MCP Server</h3>
       <p>
-        A software program that runs on cloud or locally, exposing specific data, capabilities, and credentials (like API keys) 
+        A software program that runs on cloud or locally, exposing specific
+        data, capabilities, and credentials (like API keys)
       </p>
 
       <h3 id="client">MCP Client</h3>
       <p>
-        This is <a href="/Machine Learning/Terms.html">AI Agent</a> (like Claude code cli or an AI-powered IDE Cursor) that takes human input
+        This is <a href="/Machine Learning/Terms.html">AI Agent</a> (like Claude
+        code cli or an AI-powered IDE Cursor) that takes human input
         communicates with Model(using MCP Server) and provides output to user.
       </p>
 
       <h3 id="Capabilities">Capabilities (Primitives)</h3>
       <h4 id="tools">Tools</h4>
-      <p>An executable function that the AI model can actively call or trigger.</p>
+      <p>
+        An executable function that the AI model can actively call or trigger.
+      </p>
       <pre><code class="language-css">os.environ["TAVILY_API_KEY"] = "XXX"
 @mcp.tool()
 def search_web(query: str) -&lt; Dict[str, Any]:
@@ -514,7 +461,10 @@ def search_web(query: str) -&lt; Dict[str, Any]:
     return results</code></pre>
 
       <h4 id="Resource">Resource</h4>
-      <p>Data source that provides context to the AI model, such file, website, DB etc</p>
+      <p>
+        Data source that provides context to the AI model, such file, website,
+        DB etc
+      </p>
       <pre><code class="language-css">@mcp.resource("https://code-with-amitk.github.io/")
 def github_file():
     """
@@ -526,9 +476,9 @@ def github_file():
         return resp.text
     except Exception as e:
         return f"Error: {str(e)}"</code></pre>
-
     </article>
     <script src="/scripts/prism.js"></script>
     <script src="/scripts/common.js"></script>
+    <script type="module" src="/scripts/mermaid-init.js"></script>
   </body>
 </html>

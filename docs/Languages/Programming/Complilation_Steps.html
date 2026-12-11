@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Compilation (C,C++,C#)</title>
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Languages/Programming/Compilation_Steps.html"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/prism.css" />
+    <link rel="stylesheet" href="/css/mermaid.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <!--See .navbar in styles.css-->
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Our team</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="index.html">Back</a></li>
+        <li>
+          <form>
+            <input type="search" name="q" placeholder="Search site" />
+            <input type="submit" value="Go!" />
+          </form>
+        </li>
+      </ul>
+    </nav>
+
+    <aside class="sidebar">
+      <a href="#cpp">C++</a>
+      <a href="#csharp">C#</a>
+      <a href="#java">Java</a>
+    </aside>
+
+    <article style="margin-left: 200px">
+      <h1 id="cpp">C++</h1>
+      <div class="mermaid-wrap">
+        <pre class="mermaid">
+sequenceDiagram
+    actor u as User
+    participant pp as Preprocessor
+    participant c as Compiler
+    participant as as Assembler
+    participant l as Linker(ld)
+    participant lo as Loader
+    participant r as RAM
+
+note over u: a.cpp
+u->>pp: a.cpp
+note over pp: Expand<br>"include, define"<br><br>gcc -E test.c > m<br>-E:Stop after the preprocessing stage, donot run into compile
+pp->>c:a.i <br>Intermidiate file
+note over c:Lexical Analysis<br>parsing<br>Semantic Analysis<br>Verify code syntax<br><br>gcc -S test.c<br>-S Flag: Stop after the stage of compilation, donot run into assemble
+c->>as:a.s<br>Assembly code
+note over as:gcc -c test.c<br>-c Flag Stop after assembly stage not to run into linker
+as->>l:a.s<br>Binary(01010)
+l->>lo:a.out
+lo->>r:a.out
+</pre>
+      </div>
+
+      <h1 id="csharp">C#</h1>
+      <div class="mermaid-wrap">
+        <pre class="mermaid">
+sequenceDiagram
+    actor u as User
+    participant c as Compiler<br><br>Roslyn(csc)
+    participant clr as Common Language Runtime (CLR) has<br><br>Just-In-Time(JIT) compiler (RyuJIT)
+    participant r as RAM
+
+    u->>c: a.cs<br>C-sharp source code
+    note over c: Lexing Parsing<br/>Semantic Analysis<br>Type Checking<br/>Lowering & CIL + Metadata Emission<br><br>$ dotnet build a.cs<br>a.dll,a.exe->Windows<br>a->Linux
+    c->>clr: a.dll or a.exe<br><br>these are in <br>Common Intermediate Language (CIL/IL)+metadata
+    note over clr: Load assemblies & verify metadata<br/>Initialize GC heaps & method tables<br><br>$ dotnet a.exe
+    clr->>r: Allocate GC heap, stacks & JIT code cache
+    
+    clr->>r: native machine instructions
+    note over r: $ dotnet run
+        </pre>
+      </div>
+
+      <h1 id="java">Java</h1>
+      <div class="mermaid-wrap">
+        <pre class="mermaid">
+sequenceDiagram
+    actor u as User
+    participant c as Compiler(javac)
+    participant jvm as JVM<br>Reside on RAM<br>1. Class-loader<br>2. Bytecode-verifier<br>3. Execution-Engine
+
+note over u: a.java<br>source code
+u->>c: a.java
+c->>jvm: a.class<br>byte code
+      </pre>
+      </div>
+    </article>
+    <script type="module" src="/scripts/mermaid-init.js"></script>
+    <script src="/scripts/prism.js"></script>
+  </body>
+</html>

@@ -1,173 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-    <title>C++(vector), Rust(Vec), Python(List []), Go([])</title>
-    <link rel="canonical" href="https://code-with-amitk.github.io/Languages/Programming/C%2B%2B/STL/Containers/Seqeunce_Containers/vector/Functions.html" />
-    <link rel="stylesheet" href="/css/styles.css"/>
-    <link rel="stylesheet" href="/css/prism.css"/>
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <title>STL vector</title>
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Languages/Programming/C++/STL/Containers/Seqeunce_Containers/vector/Functions.html"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/prism.css" />
+  </head>
 
-<body>
-    <nav class="navbar">    <!--See .navbar in styles.css-->
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="#">Our team</a></li>
-          <li><a href="#">Projects</a></li>
-          <li><a href="/contact.html">Contact</a></li>
-          <li><a href="/Languages/Programming/C++/STL/">Back</a></li>
-          <li>
-            <form>
-                <input type="search" name="q" placeholder="Search site" />
-                <input type="submit" value="Go!" />
-            </form>
-           </li>
-        </ul>
+  <body>
+    <nav class="navbar">
+      <!--See .navbar in styles.css-->
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Our team</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/Languages/Programming/C++/STL/">Back</a></li>
+        <li>
+          <form id="searchForm">
+            <input
+              type="search"
+              id="searchInput"
+              name="q"
+              placeholder="Search site"
+            />
+            <input type="submit" value="Go!" />
+          </form>
+        </li>
+      </ul>
     </nav>
-    
-    <h1>Vectors</h1>
-    <ul>
-      <li>
-          <h3><a href="#comp">C++, Rust, Python, Go, C</a></h3>
-      </li>
-    </ul>
 
-    <h3 id="comp">C++, Rust, Python, Go(No semicolons), C</h3>
-    <table>
-        <tr>
-            <th></th>
-            <th>C++</th>
-            <th>Rust</th>
-            <th>Python (List [])</th>
-            <th>Go (Slice [])</th>
-            <th>C</th>
-        </tr>
+    <aside class="sidebar">
+      <a href="#access">Access</a>
+      <a href="#create">Create/Initialize</a>
+      <a href="#delete">Delete</a>
+      <a href="#max">Max</a>
+      <a href="#pop">pop Back. Remove last</a>
+      <a href="#insert">Insert at end</a>
+      <a href="#iterate">Iterate, Traverse</a>
+      <a href="#maxelement">Max element</a>
+      <a href="#reverse">Reverse</a>
+      <a href="#size">Size</a>
+      <a href="#sort">Sort</a>
+      <a href="#swap">Swap</a>
+    </aside>
 
-        <tr>
-            <td>Access</td>
-            <td><pre>    <!--c++-->
-v[i]
-            </pre></td>
-            <td><pre>    <!--Rust-->
-v[i as usize]
-            </pre></td>
-            <td><pre>    <!--Python-->
-v[i]
-            </pre></td>
-            
-            <td><pre>    <!--Go-->
-v[i]
-            </pre></td>
+    <article style="margin-left: 200px">
+      <h1>Vectors</h1>
 
-            <td><pre>    <!--C-->
-v[i]
-            </pre></td>
-        </tr>
+      <h3 id="access">Access</h3>
+      <pre><code class="language-css">
+v[i]        //C++, Pyhon, Go, C#
+v[i as usize]   //Rust
+    </code></pre>
 
-        <tr>
-            <td>Back</td>
-            <td><pre><code>    <!--c++-->
-vector<int> v;
+      <h3>Back</h3>
+      <pre><code class="language-css">
+vector &lt;int&gt; v;                       //C++
 v.back();
-            </code></pre></td>
-            <td><pre><code>    <!--Rust-->
-let mut v:Vec<i32> = Vec::new();
+
+let mut v:Vec &lt;i32&gt; = Vec::new();     //Rust
 v.push(1);
 v.push(2);
 if let Some(l) = v.last() {
     prinln!("last=", l);
 }
-            </code></pre></td>
-            <td><pre>    <!--Python-->
-            </pre></td>
+    </code></pre>
 
-            <td><pre>    <!--Go-->
-            </pre></td>
-        </tr>
+      <h3>Clear</h3>
+      <pre><code class="language-css">
+v.clear()           //C++, Rust
+    </code></pre>
 
-        <tr>
-            <td>clear</td>
-            <td><pre>                               <!--c++-->
-v.clear();
-            </pre></td>
-            <td><pre>                               <!--Rust-->
-v.clear();
-            </pre></td>
-            <td><pre>                               <!--Python-->
+      <h3 id="create">Create/Initialize</h3>
+      <pre><code class="language-css">
+//vector &lt;int&gt; v(size, init_value);       //C++
+v.assign(3,10);//10 10 10
 
-            </pre></td>
-            <td><pre>                               <!--Go-->
-
-            </pre></td>
-        </tr>
-
-        <tr>
-            <td>Create/Initialize</td>
-            <td>                           <!--c++-->
-                <table>
-                    <tr>
-                        <td>1D</td>
-                        <td><pre><code class="language-css">
-//vector<int> v(size, init_value);
-v.assign(3,10);//10 10 10    
-                        </code></pre></td>
-                    </tr>
-
-                    <tr>
-                        <td>2D</td>
-                        <td><pre><code class="language-css">
-using vvI = vector&lt;vector&lt;int>>;
+using vvI = vector&lt;vector&lt;int&gt;&gt;;    //2D
 vvI vec = {
     {1,2,3},
     {4,5,6}
 };
 OR
 //vec[row][col]
-vvI v(row, vector&lt;int>(col,0));
-                        </code></pre></td>
-                    </tr>                    
-                </table>
-            </td>
+vvI v(row, vector&lt;int&gt;(col,0));
 
-            <td>                           <!--Rust-->
-                <table>
-                    <tr>
-                        <td>1D</td>
-                        <td><pre>
-let mut v:Vec &lt;String> = Vec::new();
-let mut v:Vec &lt;i32> = vec![];
-                        </pre></td>
-                    </tr>
-                    <tr>
-                        <td>Initialize</td>                        
-                        <td><pre>
-let v2: Vec &lt;i32> = vec![1,2,3];
+/////////////////// Rust /////////////////////////
+let mut row_count = vec![0; rows];              
+let v2: Vec &lt;i32&gt; = vec![1,2,3];
 let mut v = vec![0; 5]; //size=5, init value=0
-let v: Vec &lt;i32> = [1,2,3].to_vec();
-                        </pre></td>
-                    </tr>
-                    <tr>
-                        <td>2D</td>
-                        <td><pre><code class="language-css">
-let mut 2d_vec: Vec&lt;Vec&lt;i32>> = Vec::new();
+let v: Vec &lt;i32&gt; = [1,2,3].to_vec();
 
+// 2D
+let mut 2d_vec: Vec&lt;Vec&lt;i32&gt;&gt; = Vec::new();
 // rows x cols matrix
-let mut 2d_vec: Vec&lt;Vec&lt;i32>> = 
+let mut 2d_vec: Vec&lt;Vec&lt;i32&gt;&gt; = 
 vec![vec![0; cols]; rows];
 
 /*
     0 1 0 0
     1 1 1 0
 */
-let v: Vec<Vec<i32>> = vec![
+let v: Vec&lt;Vec&lt;i32&gt;&gt; = vec![
     vec![0, 1, 0, 0],
     vec![1, 1, 1, 0],
 ];
-                        </code></pre></td>
-                    </tr>
-                </table>
-            </td>
 
-            <td><pre><code class="language-css">                   <!--Python-->
+//////////////// Python ///////////////////////
 ######### 1 D
 a = []              #Empty
 a = [False] * (5)   #Filled
@@ -176,48 +120,16 @@ a = [False] * (5)   #Filled
 out = []
 or
 out = [[0 for _ in range(cols)] for _ in range(rows)]
-            </code></pre></td>
 
-            
-            <td>                                        <!--Go-->
-                <a href="/Languages/Programming/Go/Functions.html">range()</a>
-                <pre><code class="language-css">                       
+////////////// Go ///////////////////
 ////// 1D
-package main
-import (
-    "fmt"
-)
-func main() {
-    a := make([]int, 5)
-    for i:=0;i &lt;5; i++ {
-        a[i] = i+3
-    }
-
-    for index, val := range(a) {
-        fmt.Println (index, val)
-    }
-}
-$ go build test.go
-$ ./test
-index   value
-0        3
-1        4
-2        5
-3        6
-4        7
+a := make([]int, 5)
+a := []int
+var a []int
 
 /////// 2D
-a := make([][]uint8, cols)
-for i := range a {
-    a[i] = make([]uint8, rows)
-}
-            </code></pre></td>
 
-            <td>                            <!--C-->
-                <table>
-                    <tr>
-                        <td>1D</td>
-                        <td><pre>
+//////////// C ////////////////////
 int a[10];
 
 OR
@@ -225,132 +137,88 @@ OR
 int* a = (int*) malloc(sizeof(int)*10);
 memset(a, 0, sizeof(int)*10));
 free(a);
-                        </pre></td>
-                    </tr>
-                    <tr>
-                        <td>2D</td>
-                        <td><pre>
+
+///// 2D /////
 int a[3][4];
-
 OR
-
 //Using pointer to a pointer
 int r=3, c=4;
 int** arr = (int**)malloc(r * sizeof(int*));
 for (int i=0;i&lt;r;i++)
 arr[i] = (int*)malloc(c * sizeof(int));
 
-for (int i = 0; i < r; i++)
+for (int i = 0; i &lt; r; i++)
     free(arr[i]);
 free(arr);
-                        </pre></td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
+    </code></pre>
 
-        <tr>
-            <td>Delete</td>
-            <td><ul>
-                <li><b>1 element</b> v.erase(v.begin()+position-1);</li>
-                <li><b>Range</b> v.erase(v.begin()+position1, v.begin()position2);</li>
-                <li><b>All</b> v.clear();</li>
-            </ul></td>
-            <td><pre>
-//pop(&mut self) -> Option<T>
+      <h3 id="delete">Delete</h3>
+      <pre><code class="language-css">
+///////// C++ ////////////
+v.erase(v.begin()+position-1);                       //1 element
+v.erase(v.begin()+position1, v.begin()position2);   //Range
+v.clear();  // All
+
+/////// Rust //////////////
+//pop(&mut self) -&gt; Option&lt;T&gt;
 if let Some(a) = vec.pop() {
-    
 }
-            </pre></td>
-            <td><b>Last Element</b> element = list.pop()</td>
-        </tr>
+element = list.pop()    //Last Element
+    </code></pre>
 
-        <tr>
-            <td>Find</td>
-            <td><pre><code class="language-css">
-string word = "abcde";  char ch = 'd';
-auto it = find(word.begin(), word.end(), ch);
-                </code></pre>
-            </td>
-            <td><pre><code class="language-css">
-// Find returns a index(usize)
-let index = match word.find(ch) {
-    Some (a)=>a,
-    None => {
-        0
-    }
-};                
-            </code></pre></td>
-            <td></td>
-            <td></td>
-        </tr>
+      <h3 id="max">Max</h3>
+      <pre><code class="language-css">
+INT_MAX                 // C++
 
-        <tr>
-            <td>Max</td>
-            <td>INT_MAX</td>
-            <td><pre>       <!--Rust-->
+////// Rust //////////////////
 let max_int: i32 = i32::MAX;
 let min_int: i32 = i32::MIN;
 let maxi = std::cmp::max(a,b);
-            </pre></td>
 
-            <td><pre>
-import sys
-sys.max_int     //INT_MAX
+//////// Python //////////
+max = math.inf
 min_int = -sys.maxsize - 1
-            </pre></td>
-        </tr>
 
-        <tr>
-            <td>pop Back. Remove last</td>
-            <td><pre>       <!--c++-->
-vec.pop_back();                
-            </pre></td>
+//////// Go /////////////
+max := math.MaxInt
+    </code></pre>
 
-            <td><pre>       <!--rust-->
+      <h3 id="pop">pop Back. Remove last</h3>
+      <pre><code class="language-css">
+//////// C++ ///////////
+vec.pop_back();
+
+///////// Rust /////////////
 // Pop removes and returns last
 if let Some(last) = st.pop() {
     println!("last element", last);
-}                
-            </pre></td>
+}
+    </code></pre>
 
-            <td><pre>       <!--Python-->
-            </pre></td>
-        </tr>        
-
-        <tr>
-            <td>push_back()</td>
-            <td><pre>
-//push_back(): allocates element
-//somewhere else then insert
-//into vector at back.
+      <h3 id="insert">Insert at end</h3>
+      <pre><code class="language-css">
+//////////////// C++ //////////////////
+// Allocates element somewhere else then insert into vector at back.
 v.push_back(11)
 
-//emplace():also inserts at back
-//it But constructs elements inside the stl only.
-//Adv: Does in place insertion
-//avoids unneccessary copy
+// emplace():also inserts at back it But constructs elements inside the stl only.
+//Adv: Does in place insertion avoids unneccessary copy
 v.emplace_back(11)
-            </pre></td>
 
-            <td>vec.push(str.clone())</td>
-            <td>list.append(4)</td>
-        </tr>
+////////////// Rust //////////
+vec.push(str.clone())
 
-        <tr>
-            <td>Insert</td>
-            <td>vec.insert(v.begin() + 2, 7)</td>
-            <td></td>
-            <td></td>
-            <td>        <!--Go-->
-vec[i] = ele
-            </td>
-        </tr>
+////////////// Python //////////
+list.append(4)
 
-        <tr>
-            <td>Iterate, Traverse</td>
-            <td><pre><code class="language-css">   <!--c++-->
-vector&lt;int> v;
+//////////////// Go /////////////
+v = append(v, 10)
+        </code></pre>
+
+      <h3 id="iterate">Iterate, Traverse</h3>
+      <pre><code class="language-css">
+/////////////// C++ /////////////////
+vector&lt;int&gt; v;
 for_each(v.begin(),v.end(),[&](int ele){
 });
 
@@ -361,18 +229,18 @@ for (auto it=v.begin(); it!=v.end()-1; ++it) {
 }
 
 // Reversing the string
-void reverseString(vector<char>& s) {
+void reverseString(vector&lt;char&gt;& s) {
     for (auto it=s.begin(),itr = s.end() - 1; //Multiple Initializations
         it &lt; itr;                            //Check
         ++it, --itr                         //Multiple inc,dec
         )
         swap(*it, *itr);
 }
-            </code></pre></td>
 
-            <td><pre><code class="language-css">   <!--Rust-->
-fun(nums: Vec&lt;i32>) {
-    for i in nums.iter().skip(1) {//skip 1st 2 element
+//////////////// Rust ////////////////////
+fun(nums: Vec&lt;i32&gt;) {
+    //skip 1st 2 element
+    for i in nums.iter().skip(1) {
         println!("{}", *i);
     }
 }
@@ -386,8 +254,8 @@ s.chars().for_each(|ele| {
 
     }
 });
-            </code></pre></td>
-            <td><pre><code class="language-css">  <!--Python-->
+
+///////////////////// Python /////////////
 for c in s[1:-1]:
   print(c)
 
@@ -400,157 +268,103 @@ for i in range(0,n):
 for i in range(len(list) - 1,
  -1, -1):
   print(list[i])
-            </code></pre></td>
 
-            <td><pre>        <!--Go-->
-for i := 0; i &lt; len(nums)-1; i++ {
+////////////////// Go //////////////////////
+len := len(nums)
+for i := 0; i &lt; len; i++ {
     sum += int64(nums[i])
 }
 OR
 for index, n := range nums {
     sum += int64(n)
-}
-            </pre>
-            </td>
-        </tr>
+}</code></pre>
 
-        <tr>
-            <td>Last element</td>
-            <td>vec.back()</td>
-            <td>if Some(l) = vec.last()</td>
-            <td></td>
-        </tr>
+      <h3 id="maxelement">Max element</h3>
+      <pre><code class="language-css">
+/////////// C++ ////////////
+*max_element(vec.begin(), vec.end())
 
-        <tr>
-            <td>Max element</td>
-            <td><pre><code class="language-css">*max_element(vec.begin(), vec.end())</code></pre></td>
-            <td><pre><code class="language-css">let numbers = vec![10, 5, 20, 15];
-let max_val = *numbers.iter().max().unwrap();</code></pre></td>       <!--Rust-->
-            <td><pre><code class="language-css">numbers = [4, -4, 8, -9, 1]
+//////////// Rust /////////////////
+let numbers = vec![10, 5, 20, 15];
+let max_val = *numbers.iter().max().unwrap();
 
-largest = max(numbers)</code></pre></td>       <!--Python-->
-            <td><pre><code class="language-css">numbers := []int{3, 5, 1, 8, 2}
-maxNum := slices.Max(numbers)</code></pre></td>       <!--Go-->
-        </tr>
+//////////// Python //////////////
+numbers = [4, -4, 8, -9, 1]
+largest = max(numbers)
 
-        <tr>
-            <td>Reverse</td>
-            <td><pre><code class="language-css">
+/////////////// Go ///////////////
+numbers := []int{3, 5, 1, 8, 2}
+maxNum := slices.Max(numbers)
+    </code></pre>
+
+      <h3 id="reverse">Reverse</h3>
+      <pre><code class="language-css">
+//////////// C++ //////////////////
 reverse(str.begin(), str.end());
-            </code></pre></td>
-            <td><pre><code class="language-css">    <!--Rust-->
-fn reverse_string_till_index(text: &str, index: usize) -> String {
+
+//////////////// Rust ////////////////
+fn reverse_string_till_index(text: &str, index: usize) -&gt; String {
     // Take characters up to index
-    let mut chars: Vec<char> = text.chars().take(index + 1).collect();
+    let mut chars: Vec&lt;char&gt; = text.chars().take(index + 1).collect();
 
     // Reverse the characters
     chars.reverse();
 
     // Convert the reversed characters back into a string
     chars.into_iter().collect()
-}  
-            </code></pre></td>
-            <td></td>
-            <td></td>
-        </tr>
+}
+    </code></pre>
 
-        <tr>
-            <td>Slice</td>
-            <td></td>
-            <td></td>
-            <td>last 3 print(a[-3:]) <br> 1st to last list[1:]</td>
-        </tr>
+      <h3 id="size">Size</h3>
+      <pre><code class="language-css">
+vec.size()          // C++
 
-        <tr>
-            <td>Size</td>
-            <td>vec.size()</td>
-            <td>vec.len()</td>
-            <td>len(vec)</td>
-            <td>len(arr)</td>
-        </tr>
+vec.len()           // Rust
 
-        <tr>
-            <td>Sort</td>
-            <td><pre>       <!--C++-->
-sort(a.begin(), a.end())
-            </pre></td>     <!--Rust-->
-            <td><pre>
-vec.sort();
-            </pre></td>
-            <td>       <!--Python-->
-                <table>
-                    <tr>
-                        <td>Simple</td>
-                        <td><pre>
+len(vec)            // Go, python
+
+vec.Length          // C#
+    </code></pre>
+
+      <h3 id="sort">Sort</h3>
+      <pre><code class="language-css">
+
+sort(a.begin(), a.end())                    //C++
+
+vec.sort();                                 // Rust
+
+//////// Python /////////
 list.sort()
-                        </pre></td>
-                    </tr>
-                    <tr>
-                        <td>Custom</td>
-                        <td><pre>
-def fun(s):
+
+def fun(s):         // Custom
     return s[1] 
 sorted(list, key=fun)
-                        </pre></td>
-                    </tr>
-                </table>
-            </td>
-            <td><pre>   <!--Go-->
+
+/////// Go //////////
 v := []int
 sort.Ints(v)
 
 // sort [][]
 v = :[][]
 sort.Slice(v, func(i, j int) bool {
-    return v[i][0] < v[j][0]
+    return v[i][0] &lt; v[j][0]
 })                      
-            </pre></td>
-            <td><pre><code class="language-css">       <!--C-->
-int cmpfunc(const void * a, const void * b) {
-    return (*(int*)a - *(int*)b);
-}
-qsort(nums, numsSize, sizeof(int), cmpfunc);
-            </code></pre></td>
-        </tr>
 
-        <tr>
-            <td>Swap</td>
-            <td>swap(arr[i], arr[j])</td>
-            <td>std::mem::swap(&mut a, &mut b);</td>
-            <td>lst[i], lst[j] = lst[j], lst[i]</td>
-            <td>a,b = b,a</td>
-        </tr>
+            </code></pre>
 
-        <tr>
-            <td>Sum</td>
-            <td><pre>
-for(auto&i:v)
-    sum += i;
-OR
-// C++17
-sum = std::accumulate(v.begin(), v.end());
-            </pre></td>
+      <h3 id="swap">Swap</h3>
+      <pre><code class="language-css">
+swap(arr[i], arr[j])    // C++
 
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
+//////// Rust //////////
+nums.swap(index1, index2);
+std::mem::swap(&mut a, &mut b);
 
-        <tr>
-            <td>Ternary Operator</td>
-            <td><pre>
-int a = (x == '0') ? 1 : 0;
-            </pre></td>
-            <td></td>
-            <td><pre>
-a = 1 if x == '0' else 0
-            </pre></td>
-            <td></td>
-        </tr>
-
-    </table>
+a,b = b,a       // Go, Python
+(a,b) = (b,a)       // C#
+</code></pre>
+    </article>
 
     <script src="/scripts/prism.js"></script>
-</body>
-
+  </body>
 </html>

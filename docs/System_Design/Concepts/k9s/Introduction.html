@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+  <head>
+    <title>k9s</title>
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/System_Design/Concepts/k9s/Introduction.html"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/prism.css" />
+    <!-- Add any necessary CSS and JavaScript files -->
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <!--See .navbar in styles.css-->
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Our team</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/System_Design/Concepts/">Back</a></li>
+        <li>
+          <form id="searchForm">
+            <input
+              type="search"
+              id="searchInput"
+              name="q"
+              placeholder="Search site"
+            />
+            <input type="submit" value="Go!" />
+          </form>
+        </li>
+      </ul>
+    </nav>
+
+    <aside class="sidebar">
+      <!-- Sidebar -->
+      <a href="#what">What</a>
+      <a href="#arch">Architecture</a>
+    </aside>
+
+    <main style="margin-left: 200px">
+      <h1 id="what">k9s(The Dashboard)</h1>
+      <p>
+        k9s is a terminal-based user interface (TUI) for viewing and managing
+        Kubernetes clusters<br />
+        its completely different from
+        <a href="/System_Design/Concepts/k3s/">k3s</a> (which is a lightweight
+        version of Kubernetes itself).
+      </p>
+      <pre><code class="language-css">
+$ k9s
+Cluster: 
+User: admin
+
+NAME    PF    READY   STATUS  RESTARTS  CPU MEM IP  NODE    AGE       &lt;&lt;&lt; List of Running pods
+pod1
+
+Commands    Description
+  s         Drops into shell
+  l         live logs of pod
+  d         describe pod
+
+:q Enter (Quit k9s)
+      </code></pre>
+    </main>
+    <script src="/scripts/prism.js"></script>
+    <script src="/scripts/common.js"></script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+  <head>
+    <title>C#11 Features</title>
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Languages/Programming/C-Sharp"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/prism.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <!--See .navbar in styles.css-->
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Our team</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/Languages/Programming/">Back</a></li>
+        <li>
+          <form>
+            <input type="search" name="q" placeholder="Search site" />
+            <input type="submit" value="Go!" />
+          </form>
+        </li>
+      </ul>
+    </nav>
+
+    <aside class="sidebar"></aside>
+
+    <article style="margin-left: 200px">
+      <h1>C# 11 (released with .NET 7) Features</h1>
+
+      <h2>Required Members</h2>
+      <pre><code class="language-css">
+public class User
+{
+    public required string Name { get; init; }
+    public int Age { get; init; }
+}
+
+// Valid:
+var u1 = new User { Name = "Rohan" };
+
+// Compiler Error! 'Name' is missing:
+// var u2 = new User { Age = 25 };
+      </code></pre>
+
+      <h2>Raw String Literals (""")</h2>
+      <p>
+        Lets you write multi-line strings (like JSON, SQL, or HTML) without
+        escaping quotes (\") or backslashes.
+      </p>
+      <pre><code class="language-css">
+string name = "Priya";
+
+// Use $$ to allow {{ }} for interpolation while keeping single { } as literal text
+string json = $$"""
+{
+    "user": "{{name}}",
+    "role": "Admin"
+}
+""";
+      </code></pre>
+
+      <h2>List Patterns</h2>
+      <p>
+        match the structure and elements of arrays or lists cleanly inside is
+        expressions or switch statements.
+      </p>
+      <pre><code class="language-css">
+int[] numbers =;
+
+// Checks if the list starts with 1, ends with 4, and has anything (..) in between
+bool isMatch = numbers is [1, .., 4]; // true
+
+// Extract elements directly:
+if (numbers is [var first, _, .., var last])
+{
+    Console.WriteLine($"First: {first}, Last: {last}"); // First: 1, Last: 4
+}
+      </code></pre>
+    </article>
+
+    <script src="/scripts/prism.js"></script>
+    <script src="/scripts/common.js"></script>
+  </body>
+</html>

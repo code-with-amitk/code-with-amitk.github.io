@@ -341,6 +341,14 @@
     ]
   },
   {
+    "title": "Arrow",
+    "url": "/Languages/Programming/C-Sharp/Functions.html",
+    "excerpt": "() =&gt; ... / Arrow / Lambda JavaScript C++ Declarale, Will not call fun(a){ console.log(a) } () =&gt; fun(1) void fun(int a) { std::cout &lt;&lt; a; } []() { fun(1); }; Assignmen...",
+    "headings": [
+      "() =&gt; ... / Arrow / Lambda"
+    ]
+  },
+  {
     "title": "Association",
     "url": "/Languages/Programming/C++/Characteristics of OOPS/Association/Introduction.html",
     "excerpt": "What is Association Means any kind of relationship between 2 objects. There are 2 kinds of Association 1. Aggregation 2. Composition",
@@ -365,18 +373,18 @@
   },
   {
     "title": "Async Programming",
+    "url": "/Async_Programming/",
+    "excerpt": "Introduction: What is async, async vs Threading Rust &ensp; How async is implemented in Rust &ensp; async, await, block_on(), future &ensp; notify-rs: Watch changes in file, Recomm...",
+    "headings": []
+  },
+  {
+    "title": "Async Programming",
     "url": "/Async_Programming/Introduction.html",
     "excerpt": "--> Asynchronous Async means Concurrent BUT NOT SINGLE THREADED. Aysnc is not parallel. Each task execute until it would block, then switching to another task that is ready to make...",
     "headings": [
       "Asynchronous",
       "Async vs Threading"
     ]
-  },
-  {
-    "title": "Async Programming",
-    "url": "/Async_Programming/",
-    "excerpt": "Introduction: What is async, async vs Threading Rust &ensp; How async is implemented in Rust &ensp; async, await, block_on(), future &ensp; notify-rs: Watch changes in file, Recomm...",
-    "headings": []
   },
   {
     "title": "atomics",
@@ -437,7 +445,7 @@
   },
   {
     "title": "Bare Runtime",
-    "url": "/Languages/Scripting/Javascript/Runtime/Bare/",
+    "url": "/Languages/Programming/Javascript/Runtimes/Bare.html",
     "excerpt": "Bare Runtime Runtime? Bare Runtime? What is Runtime? A runtime environment is a software environment in which a program or application runs. It provides the necessary resources and...",
     "headings": [
       "What is Runtime?",
@@ -569,6 +577,12 @@
   },
   {
     "title": "Blockchain",
+    "url": "/BlockChain/",
+    "excerpt": "Introduction Blockchain? How bitcoin can be issued? Terms BlockchainAddress, Block, Consensus Mechanism , Custodian, Genesis Block, Mining, Proof of Work, Proof of Stake, Transacti...",
+    "headings": []
+  },
+  {
+    "title": "Blockchain",
     "url": "/BlockChain/Introduction.html",
     "excerpt": "Blockchain Blockchain? How bitcoin can be issued? Blockchain What This is an SHARED immutable(no changable) append-only distributed ledger that is updateable only via consensus/agr...",
     "headings": [
@@ -577,12 +591,6 @@
       "Limitations of Blockchain",
       "How bitcoin can be issued?"
     ]
-  },
-  {
-    "title": "Blockchain",
-    "url": "/BlockChain/",
-    "excerpt": "Introduction Blockchain? How bitcoin can be issued? Terms BlockchainAddress, Block, Consensus Mechanism , Custodian, Genesis Block, Mining, Proof of Work, Proof of Stake, Transacti...",
-    "headings": []
   },
   {
     "title": "Blockchain Terms",
@@ -693,6 +701,35 @@
     ]
   },
   {
+    "title": "C#",
+    "url": "/Languages/Programming/C-Sharp/",
+    "excerpt": "Introduction .Net Framework |- BCL |- CLR(Common Language Runtime) |- Frameworks(ASP.NET) |- Programming Languages(C#, F#, Visual Basic) Concepts: Hello World, Variables, Constants...",
+    "headings": []
+  },
+  {
+    "title": "C#, BCL, CLR, .Net, ASP.Net",
+    "url": "/Languages/Programming/C-Sharp/Introduction.html",
+    "excerpt": "What is .Net .NET (a developer platform) which provides: Compilers(Roslyn) , command-line tools, libraries, and the runtime( CLR ). Inside .Net there are frameworks .Net Provides:...",
+    "headings": [
+      "What is .Net",
+      "BCL(Base Class Library)",
+      "CLR / Common Language Runtime",
+      "Frameworks",
+      "C# Programmming Language"
+    ]
+  },
+  {
+    "title": "C#11 Features",
+    "url": "/Languages/Programming/C-Sharp/C-Sharp11/",
+    "excerpt": "C# 11 (released with .NET 7) Features Required Members public class User { public required string Name { get; init; } public int Age { get; init; } } // Valid: var u1 = new User {...",
+    "headings": [
+      "C# 11 (released with .NET 7) Features",
+      "Required Members",
+      "Raw String Literals (\"\"\")",
+      "List Patterns"
+    ]
+  },
+  {
     "title": "C++",
     "url": "/Languages/Programming/C++/",
     "excerpt": "6 Implicit Functions: Rule of 0,3,5 &ensp; Constructor (1. Default, 2. copy, 3. move) , Virtual Constructor &ensp; Assignment Operator(4. Copy, 5. move assigment operator) &ensp; 6...",
@@ -763,16 +800,6 @@
     "excerpt": "vector internal Implementation vector allocates memory on heap vector start with 0 capacity, 0 size Allocate a single element on the first push_back() Reallocates double or 1.5 tim...",
     "headings": [
       "vector internal Implementation"
-    ]
-  },
-  {
-    "title": "C++(vector), Rust(Vec), Python(List []), Go([])",
-    "url": "/Languages/Programming/C++/STL/Containers/Seqeunce_Containers/vector/Functions.html",
-    "excerpt": "C++(vector), Rust(Vec), Python(List []), Go([]) Vectors C++, Rust, Python, Go, C C++, Rust, Python, Go(No semicolons), C C++ Rust Python (List []) Go (Slice []) C Access v[i] v[i a...",
-    "headings": [
-      "Vectors",
-      "C++, Rust, Python, Go, C",
-      "C++, Rust, Python, Go(No semicolons), C"
     ]
   },
   {
@@ -1119,6 +1146,16 @@
     ]
   },
   {
+    "title": "Compilation (C,C++,C#)",
+    "url": "/Languages/Programming/Complilation_Steps.html",
+    "excerpt": "C++ sequenceDiagram actor u as User participant pp as Preprocessor participant c as Compiler participant as as Assembler participant l as Linker(ld) participant lo as Loader partic...",
+    "headings": [
+      "C++",
+      "C#",
+      "Java"
+    ]
+  },
+  {
     "title": "Compile",
     "url": "/Languages/Programming/C/Compile.html",
     "excerpt": "Compilation Steps test.c [Pre-processor] test.i [Compiler (cc)] test.s [Assembler] test.o [Linker (ld)] a.exe source Intermediate Assembly Object /\\ file File Code File libcrypto.a...",
@@ -1342,30 +1379,6 @@
     ]
   },
   {
-    "title": "Container Commands",
-    "url": "/System_Design/Concepts/Kubernets/Commands.html",
-    "excerpt": "|- Worker node |- Docker runtime (or containerd) |- Namespace |- POD |- Container(Application), Container(sidecar) Kubernetes Architecture Docker Commands Docker vs Kubernets . Com...",
-    "headings": [
-      "Command comparison (docker vs Kubernetes)",
-      "Build, Run, list, stop, delete",
-      "Logs, shell, inspect, copy, stats",
-      "Ports, env, volumes",
-      "Kubernetes Commands",
-      "Namespace Commands",
-      "List Namespace",
-      "Create namespace",
-      "Delete namespace",
-      "Pod Commands",
-      "Create POD inside namespace",
-      "List Pods, Containers in Pod",
-      "Delete Pods",
-      "Container Commands",
-      "List Containers",
-      "Remove Containers",
-      "Enter into Container"
-    ]
-  },
-  {
     "title": "Containers",
     "url": "/System_Design/Concepts/Containers/Introduction.html",
     "excerpt": "Containers Containers Containers This Self contained package that contains everything that binary/application need to run. Only 1 Application can run inside container and all its d...",
@@ -1481,6 +1494,14 @@
   },
   {
     "title": "CPP Async Programming",
+    "url": "/Async_Programming/CPP/",
+    "excerpt": "--> Async Programming Future object is returned by the async function. Promise is returned by async. #include &lt;iostream&gt; #include &lt;thread&gt; #include &lt;iostream&gt; #in...",
+    "headings": [
+      "Async Programming"
+    ]
+  },
+  {
+    "title": "CPP Async Programming",
     "url": "/Async_Programming/CPP/Introduction.html",
     "excerpt": "--> Async Programming in C++ Meaning of async? std::async run a function asynchronously. std::future&lt;T&gt; is the result of async function, that will be available later std::pro...",
     "headings": [
@@ -1488,14 +1509,6 @@
       "Meaning of async?",
       "Simple example",
       "Async Rust"
-    ]
-  },
-  {
-    "title": "CPP Async Programming",
-    "url": "/Async_Programming/CPP/",
-    "excerpt": "--> Async Programming Future object is returned by the async function. Promise is returned by async. #include &lt;iostream&gt; #include &lt;thread&gt; #include &lt;iostream&gt; #in...",
-    "headings": [
-      "Async Programming"
     ]
   },
   {
@@ -1651,14 +1664,14 @@
   },
   {
     "title": "Data Structures",
-    "url": "/DS_Questions/Data_Structures/",
-    "excerpt": "",
+    "url": "/Data_Structures/",
+    "excerpt": "Trees: &ensp; Types: &emsp; Binary, full, complete, perfect, BST, sum tree, M-ary(BTree, B+Tree) &emsp; LSM(Log structured Merge): Used in noSQL DB Comparison &ensp; Hash Table vs...",
     "headings": []
   },
   {
     "title": "Data Structures",
-    "url": "/Data_Structures/",
-    "excerpt": "Trees: &ensp; Types: &emsp; Binary, full, complete, perfect, BST, sum tree, M-ary(BTree, B+Tree) &emsp; LSM(Log structured Merge): Used in noSQL DB Comparison &ensp; Hash Table vs...",
+    "url": "/DS_Questions/Data_Structures/",
+    "excerpt": "",
     "headings": []
   },
   {
@@ -2101,6 +2114,15 @@
       "Dockerfile Example",
       "Create Docker image",
       "Check Docker Image"
+    ]
+  },
+  {
+    "title": "Dotfiles",
+    "url": "/Operating System/Linux/Files/DotFiles.html",
+    "excerpt": "Dotfiles / hidden files Plain-text configuration files on Unix-like systems (such as Linux and macOS) We prefix the file or folder name with a period (.) hides it from standard dir...",
+    "headings": [
+      "Dotfiles / hidden files",
+      "yadm(Yet Another Dotfiles Manager)"
     ]
   },
   {
@@ -2662,6 +2684,12 @@
   },
   {
     "title": "Glew Library",
+    "url": "/Libraries/Glew/",
+    "excerpt": "Glew? &ensp; What is Glew &ensp; Program to print Glew version",
+    "headings": []
+  },
+  {
+    "title": "Glew Library",
     "url": "/Libraries/Glew/Introduction.html",
     "excerpt": "What is Glew? Glew is OpenGL's Extension Wrangler Library that helps developers initialize OpenGL extensions and write more portable applications In simple sense, Glew combines lot...",
     "headings": [
@@ -2670,9 +2698,9 @@
     ]
   },
   {
-    "title": "Glew Library",
-    "url": "/Libraries/Glew/",
-    "excerpt": "Glew? &ensp; What is Glew &ensp; Program to print Glew version",
+    "title": "Go",
+    "url": "/Languages/Programming/Go/",
+    "excerpt": "Go Versions: 1.0(2012), 1.26.5(2026) Code Examples: Hello World , CPU Usage % , GPU Usage %(github) Command line Arguments: os.args , flag package Collections &ensp; Arrays, Slices...",
     "headings": []
   },
   {
@@ -2682,12 +2710,6 @@
     "headings": [
       "Install Go"
     ]
-  },
-  {
-    "title": "Go",
-    "url": "/Languages/Programming/Go/",
-    "excerpt": "Go Versions: 1.0(2012), 1.26.5(2026) Code Examples: Hello World , CPU Usage % , GPU Usage %(github) Command line Arguments: os.args , flag package Collections &ensp; Arrays, Slices...",
-    "headings": []
   },
   {
     "title": "Go Async Programming",
@@ -2937,28 +2959,25 @@
   {
     "title": "gRPC",
     "url": "/Networking/OSI-Layers/Layer-7/gRPC/Introduction.html",
-    "excerpt": "What is gRPC? Google Remote Procedure Calls open-source framework for building APIs(similar to REST API). It uses HTTP/2 for transport and Protocol Buffers (Protobuf) for efficient...",
+    "excerpt": "gRPC(Google Remote Procedure Calls) open-source framework for building APIs(similar to REST API). It uses HTTP/2 for transport and Protocol Buffers (Protobuf) for sending data. Can...",
     "headings": [
-      "What is gRPC?",
-      "Remote Procedure Call (RPC)",
-      "Protocol Buffers (Protobuf)",
-      ".proto file (contract/interface definition)",
-      "REST API vs gRPC",
-      "gRPC hello Server",
-      "gRPC Server",
-      "Steps of creating server",
-      "gRPC Client"
+      "gRPC(Google Remote Procedure Calls)",
+      "Advantages",
+      "Creating gRPC server, Client",
+      "How it works",
+      "gRPC hello Server"
     ]
   },
   {
     "title": "Hash MessageDigest MAC HMAC",
     "url": "/Networking/OSI-Layers/Layer-3/Security/Hash MAC.html",
-    "excerpt": "Hashing or Message Digest Hashing is method to achieve Integrity What is Hashing? Transforming String into FIXED-LENGTH string Value. From Hash Message cannot be retrieved back. Ha...",
+    "excerpt": "Hashing or Message Digest Hashing is method to achieve Integrity Transforming String into FIXED-LENGTH string. From Hash Message cannot be retrieved back. Hash function should not...",
     "headings": [
       "Hashing or Message Digest",
       "Hashing Algorithms",
       "MAC",
-      "HMAC(Hashed MAC)"
+      "HMAC(Hashed MAC) (Type of MAC)",
+      "HMAC-SHA256"
     ]
   },
   {
@@ -3128,8 +3147,7 @@
     "excerpt": "HTTP Headers HTTP header is a field(key:value) in an HTTP request or response that contains some information Request Headers: Provide context about the resource being fetched or th...",
     "headings": [
       "HTTP Headers",
-      "Header Types",
-      "1. Reqeust header",
+      "1. Request header",
       "Chunked Transfer Encoding",
       "2. Response header",
       "3. Representation header"
@@ -3170,6 +3188,12 @@
       "VMM(Virtual Machine Monitor)/Hypervisor",
       "Types of Hypervisor"
     ]
+  },
+  {
+    "title": "IAM",
+    "url": "/Networking/Terms/IAM/Introduction.html",
+    "excerpt": "IAM",
+    "headings": []
   },
   {
     "title": "Image Classification",
@@ -3305,6 +3329,15 @@
   },
   {
     "title": "Introduction",
+    "url": "/Languages/Programming/Javascript/Introduction.html",
+    "excerpt": "Introduction JS has nothing to do with java. In 1995 when JS was introduced JS is used for web development: Display dynamic contents: interactive maps, animated 2D/3D graphics, scr...",
+    "headings": [
+      "Introduction",
+      "Client Side/Server Side"
+    ]
+  },
+  {
+    "title": "Introduction",
     "url": "/Machine Learning/Code/opencv/",
     "excerpt": "What is opencv opensource library(C++,python,java) for image processing, recognizance. OpenCV uses ML algorithms to search for faces within a picture. It matches thousands of small...",
     "headings": [
@@ -3340,6 +3373,21 @@
     ]
   },
   {
+    "title": "INumber, System.Int32",
+    "url": "/Languages/Programming/C-Sharp/Concepts.html",
+    "excerpt": "Hello World Code using System; // System namespace. class keyword is used from this namespace. namespace HelloWorld { class Program { static void Main(string[] args) { Console.Writ...",
+    "headings": [
+      "Hello World Code",
+      "Variables",
+      "int is alias of struct System.Int32",
+      "INumber&lt;T&gt; (Generic/Template interface)",
+      "Constants",
+      "namespace",
+      "using keyword",
+      "Deconstruction"
+    ]
+  },
+  {
     "title": "invoke_result",
     "url": "/Languages/Programming/C++/C++_11,14,17,20,23/C++17/invoke_result.html",
     "excerpt": "invoke_result Deduces the return type of the expression passed. This deduction happens at compile time. template &lt; class F, class... ArgTypes &gt; using invoke_result_t = typena...",
@@ -3355,18 +3403,18 @@
   },
   {
     "title": "IPC",
-    "url": "/Threads_Processes_IPC/IPC/Methods.html",
-    "excerpt": "Methods of IPC Method Communication Synchronization 1. Pipe, Rust Channels Parent to child viceversa Yes 2.Named pipes, fifo Multiple process can communicate. Process-1 to process-...",
-    "headings": [
-      "Methods of IPC"
-    ]
-  },
-  {
-    "title": "IPC",
     "url": "/Threads_Processes_IPC/IPC/",
     "excerpt": "IPC? For communication between 2 processes, Parent and child as well.",
     "headings": [
       "IPC?"
+    ]
+  },
+  {
+    "title": "IPC",
+    "url": "/Threads_Processes_IPC/IPC/Methods.html",
+    "excerpt": "Methods of IPC Method Communication Synchronization 1. Pipe, Rust Channels Parent to child viceversa Yes 2.Named pipes, fifo Multiple process can communicate. Process-1 to process-...",
+    "headings": [
+      "Methods of IPC"
     ]
   },
   {
@@ -3561,26 +3609,17 @@
     ]
   },
   {
-    "title": "JavaScript",
-    "url": "/Languages/Scripting/Javascript/",
-    "excerpt": "JavaScript Introduction Functions &ensp; Arrow Function Bare Runtime npm (Node Package Manager)",
+    "title": "Javascript",
+    "url": "/Languages/Programming/Javascript/",
+    "excerpt": "Introduction to Javascript Functions npm Runtime: &ensp; Node.js &ensp; Bare",
     "headings": []
   },
   {
     "title": "JavaScript Functions",
-    "url": "/Languages/Scripting/Javascript/Functions.html",
+    "url": "/Languages/Programming/Javascript/Functions.html",
     "excerpt": "Arrow / Lambda(C++) / Closure(Rust) / AnonymousFunction Regular Function Arrow Function Syntax // Uses name function function multiply(x, y) { return x * y; } // const function-nam...",
     "headings": [
       "Arrow / Lambda(C++) / Closure(Rust) / AnonymousFunction"
-    ]
-  },
-  {
-    "title": "JavaScript Introduction",
-    "url": "/Languages/Scripting/Javascript/introduction.html",
-    "excerpt": "JavaScript Introduction What is Javascript Client Side/Server Side Javascript? JavaScript is a scripting language that helps creating dynamically updating content , control multime...",
-    "headings": [
-      "Javascript?",
-      "Client Side/Server Side"
     ]
   },
   {
@@ -3603,6 +3642,18 @@
       "Why this unusual syntax?",
       "Examples",
       "Embedding Expressions in JSX"
+    ]
+  },
+  {
+    "title": "JumpCloud",
+    "url": "/Networking/JumpCloud/Introduction.html",
+    "excerpt": "Jumpcloud = IAM + UEM Jumpcloud calls itself as Cloud Directory Platform + DaaS(Directory as a Service). JC does the following Access Management Device Management Platform Manageme...",
+    "headings": [
+      "Jumpcloud = IAM + UEM",
+      "JC vs Netskope",
+      "Jumpcloud Usecase",
+      "1. ssh access provided to new User",
+      "ssh access provided to new User"
     ]
   },
   {
@@ -3648,6 +3699,20 @@
     ]
   },
   {
+    "title": "JWT, SVID",
+    "url": "/Networking/OSI-Layers/Layer-7/HTTP/JWT_Token.html",
+    "excerpt": "JWT(Json Web Token) / Bearer Token Server provides JWT token to user upon successful authentication. User will add this token into Bearer Token for successive request to access the...",
+    "headings": [
+      "JWT(Json Web Token) / Bearer Token",
+      "How JWT works",
+      "1. JWT is Generated (At Login) & sent to Client",
+      "2. JWT Validation (On Every API Request)",
+      "Flow",
+      "JWKS (JSON Web Key Set)",
+      "What problem JWKS solves?"
+    ]
+  },
+  {
     "title": "K3s",
     "url": "/System_Design/Concepts/k3s/Architecture.html",
     "excerpt": "What K3s is a fully compliant, lightweight version of Kubernetes created by Rancher K3s is a lightweight Kubernetes . When to choose k3s over kubernets Resource constraints: You ar...",
@@ -3655,6 +3720,14 @@
       "What",
       "K3s Architecture",
       "Difference in k3s and Kubernets Architecture"
+    ]
+  },
+  {
+    "title": "k9s",
+    "url": "/System_Design/Concepts/k9s/Introduction.html",
+    "excerpt": "k9s(The Dashboard) k9s is a terminal-based user interface (TUI) for viewing and managing Kubernetes clusters its completely different from k3s (which is a lightweight version of Ku...",
+    "headings": [
+      "k9s(The Dashboard)"
     ]
   },
   {
@@ -3789,6 +3862,31 @@
     "headings": [
       "What is Kotlin?",
       "Language"
+    ]
+  },
+  {
+    "title": "kubectl, docker",
+    "url": "/System_Design/Concepts/Kubernets/Commands.html",
+    "excerpt": "|- Worker node |- Docker runtime (or containerd) |- Namespace |- POD |- Container(Application), Container(sidecar) Kubernetes Architecture Docker Commands Docker vs Kubernets . Com...",
+    "headings": [
+      "Command comparison (docker vs Kubernetes)",
+      "Build, Run, list, stop, delete",
+      "Logs, shell, inspect, copy, stats",
+      "Ports, env, volumes",
+      "Kubernetes Commands",
+      "Namespace Commands",
+      "List Namespace",
+      "Create namespace",
+      "Delete namespace",
+      "Pod Commands",
+      "Create POD inside namespace",
+      "List Pods, Containers in Pod",
+      "Delete Pods",
+      "Container Commands",
+      "List Containers",
+      "Remove Containers",
+      "Enter into Container",
+      "Other"
     ]
   },
   {
@@ -4308,7 +4406,7 @@
   {
     "title": "Layers, Design Issues",
     "url": "/Networking/OSI-Layers/",
-    "excerpt": "Duties, Protocols of Each Layer Layer-2: hub router switch bridge, Ping from Host-1 to Host-2 Layer-2.5: MPLS Layer-3 &ensp; Protocols: IP , iptables &ensp; Security: &emsp; Integr...",
+    "excerpt": "Duties, Protocols of Each Layer Layer-2: hub router switch bridge, Ping from Host-1 to Host-2 Layer-2.5: MPLS Layer-3 &ensp; Protocols: IP , iptables &ensp; Security: &emsp; Digita...",
     "headings": []
   },
   {
@@ -4463,6 +4561,12 @@
   },
   {
     "title": "Libraries",
+    "url": "/Libraries/",
+    "excerpt": "C: &ensp; libuv JSON Parsing: Jansson JSX React Libraries for 2D, 3D graphics rendering: OpenGL & DirectX, Glew for OpenGL, Vulkan, WebGL, Graphics pipeline from Windows VM(guest)...",
+    "headings": []
+  },
+  {
+    "title": "Libraries",
     "url": "/Libraries/Jansson/",
     "excerpt": "What is Jansson Jansson is C library for encoding/decoding/manipulating JSON data. Installation (Ubuntu) // Get Jansson.tar.gz $ ./configure $ make $ sudo make install $ make check...",
     "headings": [
@@ -4472,12 +4576,6 @@
       "Build Default Example",
       "json_object_set_new(), json_object_foreach()"
     ]
-  },
-  {
-    "title": "Libraries",
-    "url": "/Libraries/",
-    "excerpt": "C: &ensp; libuv JSON Parsing: Jansson JSX React Libraries for 2D, 3D graphics rendering: OpenGL & DirectX, Glew for OpenGL, Vulkan, WebGL, Graphics pipeline from Windows VM(guest)...",
-    "headings": []
   },
   {
     "title": "libuv",
@@ -4507,6 +4605,12 @@
     "title": "Linked Lists",
     "url": "/DS_Questions/Data_Structures/Linked_List/",
     "excerpt": "Linked Lists LRU Cache Compared LinkedList C,C++,Rust,Python,Go",
+    "headings": []
+  },
+  {
+    "title": "Linux",
+    "url": "/Operating System/",
+    "excerpt": "Deamons & services &ensp; systemd Linux &ensp; Commands: (atop, curl, df, htop, lsof, top, ) &ensp; Files: Dotfiles &ensp; Steps to Remediate Openssl CVE-2021-3712? &ensp; Kernel &...",
     "headings": []
   },
   {
@@ -4700,17 +4804,17 @@
   },
   {
     "title": "Machine Learning",
+    "url": "/Machine Learning/",
+    "excerpt": "Agent: &ensp; Langchain: Create Agent &ensp; Langsmith: Monitor Agent Logs (Langsmith=Sumologs) Create Virtual Env in Python Run ML on AMD GPU Machine Learning & Types: Supervised...",
+    "headings": []
+  },
+  {
+    "title": "Machine Learning",
     "url": "/Machine Learning/Run_ML_on_AMD_GPU.html",
     "excerpt": "Machine Learning Run ML on AMD GPU Run ML on AMD GPU 1. Windows version (>10, 1709) 2. Install minconda in C:\\Users\\amit\\ What is conda? conda is package manager which will install...",
     "headings": [
       "Run ML on AMD GPU"
     ]
-  },
-  {
-    "title": "Machine Learning",
-    "url": "/Machine Learning/",
-    "excerpt": "Agent: &ensp; Langchain: Create Agent &ensp; Langsmith: Monitor Agent Logs (Langsmith=Sumologs) Create Virtual Env in Python Run ML on AMD GPU Machine Learning & Types: Supervised...",
-    "headings": []
   },
   {
     "title": "Machine Learning Models",
@@ -4826,6 +4930,8 @@
       "Loss for Keras",
       "Matplotlib",
       "Metrics",
+      "Modal",
+      "Multimodal",
       "One neuron = one linear equation",
       "Neural Network",
       "Prompt?",
@@ -4885,10 +4991,9 @@
   {
     "title": "MCP",
     "url": "/Networking/OSI-Layers/Layer-7/MCP/",
-    "excerpt": "MCP(Model Context Protocol) What? It is the opensource standard way how AI agents(like claude CLI) interacts & gets information from outside world(eg: github, google drive, postgre...",
+    "excerpt": "MCP(Model Context Protocol) What? It is the opensource standard way how AI agents/MCP Client(like claude CLI) interacts with MCP server, which gets information from outside world(e...",
     "headings": [
       "MCP(Model Context Protocol)",
-      "MCP Authorization",
       "Message Exchange",
       "Modes of Operation",
       "Fields in Header",
@@ -5126,17 +5231,17 @@
   },
   {
     "title": "Motherboard",
+    "url": "/Motherboard/",
+    "excerpt": "Memory &ensp; Virtual & Physical Memory &ensp; Memory Types(Registers, Caches) &ensp; Process &emsp; C++ Process: Memory Layout &emsp;&emsp; C++ Process Space(CS, DS, SS ,HS), Proc...",
+    "headings": []
+  },
+  {
+    "title": "Motherboard",
     "url": "/Motherboard/Terms/",
     "excerpt": "UART (Universal Asynchronous Receiver-Transmitter) Hardware communication protocol (a set of rules) used to send data serially. UART can send data on wire and in air as well Usage:...",
     "headings": [
       "UART (Universal Asynchronous Receiver-Transmitter)"
     ]
-  },
-  {
-    "title": "Motherboard",
-    "url": "/Motherboard/",
-    "excerpt": "Memory &ensp; Virtual & Physical Memory &ensp; Memory Types(Registers, Caches) &ensp; Process &emsp; C++ Process: Memory Layout &emsp;&emsp; C++ Process Space(CS, DS, SS ,HS), Proc...",
-    "headings": []
   },
   {
     "title": "Movie Review Classification(+ve or -ve)",
@@ -5241,6 +5346,12 @@
   },
   {
     "title": "N1QL",
+    "url": "/System_Design/Concepts/Databases/NoSQL/Couchbase/",
+    "excerpt": "Introduction N1QL?",
+    "headings": []
+  },
+  {
+    "title": "N1QL",
     "url": "/System_Design/Concepts/Databases/NoSQL/Couchbase/N1QL.html",
     "excerpt": "N1QL This is Couchbase’s query language. With N1QL you can execute SQL queries(SELECT, FROM) and get results from Couchbase DB(which stores data in Json format) Additional Operator...",
     "headings": [
@@ -5248,12 +5359,6 @@
       "Additional Operators",
       "Query examples"
     ]
-  },
-  {
-    "title": "N1QL",
-    "url": "/System_Design/Concepts/Databases/NoSQL/Couchbase/",
-    "excerpt": "Introduction N1QL?",
-    "headings": []
   },
   {
     "title": "Near by Recommendation System",
@@ -5332,6 +5437,12 @@
   },
   {
     "title": "Networking",
+    "url": "/Networking/",
+    "excerpt": "Why Cloud Data, Control Plane Load Balancers OSI Layers Integrations: Meta Networking Devices &ensp; Firewalls: Fortinet , SRX &ensp; Gateways: Netskope , Netskope Appliance / DPOP...",
+    "headings": []
+  },
+  {
+    "title": "Networking",
     "url": "/Networking/OSI-Layers/Layer-3/Protocols/IP_Internet_Protocol/IP_Addressing_Scheme/",
     "excerpt": "IP Addressing Scheme Types of IP Addressing 1. Classful Addressing. Ancient Valid IPv4 Addresses 2. Classless Addressing Subnet Mask / Prefix / Netmask CIDR(Classless Interdomain R...",
     "headings": [
@@ -5349,12 +5460,6 @@
       "Classes &amp; their Subnet masks",
       "Valid Subnet masks"
     ]
-  },
-  {
-    "title": "Networking",
-    "url": "/Networking/",
-    "excerpt": "Why Cloud Data, Control Plane OSI Layers Integrations: Meta Networking Devices &ensp; Firewalls: Fortinet , SRX &ensp; Gateways: Netskope , Netskope Appliance / DPOP Terms: &ensp;...",
-    "headings": []
   },
   {
     "title": "Networking Devices",
@@ -5376,6 +5481,14 @@
       "Can serve upto 56k concurrent connections (solves C10k problem) https://www.aosabook.org/en/nginx.html",
       "SCALING WEB SERVER FOR 10 Million(1 Crore) CONNECTIONS (Solves C10M problem)",
       "Why Seperation of Control & Data Plane is needed"
+    ]
+  },
+  {
+    "title": "Node.js",
+    "url": "/Languages/Programming/Javascript/Runtimes/Nodejs.html",
+    "excerpt": "Node.js This is javascript runtime. Browser can execute/run javascript code. Node.js is used to execute applications. nodejs execute javascript code.",
+    "headings": [
+      "Node.js"
     ]
   },
   {
@@ -5415,11 +5528,11 @@
   },
   {
     "title": "npm",
-    "url": "/Languages/Scripting/Javascript/npm.html",
-    "excerpt": "What is npm? This is similar to cargo for Rust, pip for Python, vcpkg for C++, gem for Ruby, composer for PHP, etc, npm is default package manager for JavaScript & JavaScript runti...",
+    "url": "/Languages/Programming/Javascript/npm.html",
+    "excerpt": "npm(Node Package Manage) This is similar to cargo for Rust, pip for Python, vcpkg for C++, gem for Ruby, composer for PHP, etc, npm is default package manager for JavaScript & Java...",
     "headings": [
-      "What is npm?",
-      "Installation on WSL",
+      "npm(Node Package Manage)",
+      "Installation",
       "Example Usage",
       "Hello, World Example"
     ]
@@ -5466,18 +5579,19 @@
     ]
   },
   {
-    "title": "Ollama",
+    "title": "Ollama, llama",
     "url": "/Machine Learning/ML_Models/Ollama.html",
-    "excerpt": "Ollama (Orchestrator / Inference Engine) Ollama is a model runner (also called an inference engine). Ollama runs the LLM Models like: Llama, Gemma, Phi, qwen etc [ Go Client ] │ (H...",
+    "excerpt": "Ollama (Orchestrator / Inference Engine) Ollama is a model runner it runs the LLM Models like: Llama, Gemma, Phi, qwen etc Ollama can run any LLM which understands GGUF format. Any...",
     "headings": [
       "Ollama (Orchestrator / Inference Engine)",
-      "Can Ollama run any LLM model?",
       "Install, Run Agent in Ollama",
       "Hit AI Model (qwen's) REST APIs",
       "Qwen Logs",
       "Use Cases",
       "CRM Voice Search feature (Speak donot Write)",
-      "Uninstall Ollama and Qwen"
+      "Uninstall Ollama and Qwen",
+      "Linux",
+      "Windows"
     ]
   },
   {
@@ -5495,12 +5609,6 @@
       "OpenGL vs DirectX",
       "Hello World Window"
     ]
-  },
-  {
-    "title": "Operating System",
-    "url": "/Operating System/",
-    "excerpt": "Deamons & services &ensp; systemd Linux &ensp; Commands: (atop, curl, df, htop, lsof, top, ) &ensp; Steps to Remediate Openssl CVE-2021-3712? &ensp; Kernel &emsp; What is kernel, U...",
-    "headings": []
   },
   {
     "title": "os Command line Arguments",
@@ -5634,6 +5742,16 @@
     ]
   },
   {
+    "title": "Privileged Access Management (PAM)",
+    "url": "/Networking/Terms/PAM/Introduction.html",
+    "excerpt": "Privileged Access Management (PAM) PAM is (software tools + policies + practices) used to secure, control, monitor, and audit special high-level(root, sudo) permissions within an o...",
+    "headings": [
+      "Privileged Access Management (PAM)",
+      "Example how PAM works?",
+      "How PAM handles Sarah's request step-by-step:"
+    ]
+  },
+  {
     "title": "Probabilistic Data Structures",
     "url": "/Data_Structures/Probabalistic_Data_Structures/Why.html",
     "excerpt": "Probabilistic Data Structures In data structures we want to search a particular or min element. When data set is small then using *Deterministic data structures(Eg: Hashtable, minH...",
@@ -5723,7 +5841,7 @@
   {
     "title": "Programming",
     "url": "/Languages/Programming/",
-    "excerpt": "C C++ &ensp; C++ vs Java Java Go &ensp; Go vs CPP Kotlin Rust &ensp; Rust vs CPP",
+    "excerpt": "C C# C++ &ensp; C++ vs Java Java Javascript Go &ensp; Go vs CPP Kotlin Rust &ensp; Rust vs CPP Compliation Steps (C++, C#, Java)",
     "headings": []
   },
   {
@@ -5839,6 +5957,12 @@
   },
   {
     "title": "Python",
+    "url": "/Languages/Scripting/Python/Containers/",
+    "excerpt": "Type Description Example Seqeunce Containers Sequence containers are ordered collections that support indexing and slicing: Lists(same as vector): Mutable, dynamic sequences. Repre...",
+    "headings": []
+  },
+  {
+    "title": "Python",
     "url": "/Languages/Scripting/Python/Containers/MappingType/Dictionary.html",
     "excerpt": "What Keys are immutable(non changable). If we try entering value of existant key, the old value associated with that key is overwritten. Example of keys: strings, numbers, Tuples i...",
     "headings": [
@@ -5849,6 +5973,12 @@
       "Removal",
       "zip(iteratable)"
     ]
+  },
+  {
+    "title": "Python",
+    "url": "/Languages/Scripting/Python/Containers/MappingType/",
+    "excerpt": "Type Represented by Description Comprehension Dictionary/HashMap (Mutable key-value) {} y Ordered Dictionary {} Subclass of dictionary, remembers the order in which keys are insert...",
+    "headings": []
   },
   {
     "title": "Python",
@@ -5868,8 +5998,8 @@
   },
   {
     "title": "Python",
-    "url": "/Languages/Scripting/Python/Containers/MappingType/",
-    "excerpt": "Type Represented by Description Comprehension Dictionary/HashMap (Mutable key-value) {} y Ordered Dictionary {} Subclass of dictionary, remembers the order in which keys are insert...",
+    "url": "/Languages/Scripting/Python/Containers/Sequence/",
+    "excerpt": "Type Represented by Description Comprehension List (Mutable) [] ordered collections, Can store different data types, Allows dynamic modification of elements y Tuples (Immutable) ()...",
     "headings": []
   },
   {
@@ -5901,18 +6031,6 @@
   },
   {
     "title": "Python",
-    "url": "/Languages/Scripting/Python/Containers/Sequence/",
-    "excerpt": "Type Represented by Description Comprehension List (Mutable) [] ordered collections, Can store different data types, Allows dynamic modification of elements y Tuples (Immutable) ()...",
-    "headings": []
-  },
-  {
-    "title": "Python",
-    "url": "/Languages/Scripting/Python/Containers/",
-    "excerpt": "Type Description Example Seqeunce Containers Sequence containers are ordered collections that support indexing and slicing: Lists(same as vector): Mutable, dynamic sequences. Repre...",
-    "headings": []
-  },
-  {
-    "title": "Python",
     "url": "/Languages/Scripting/Python/Control_Flow.html",
     "excerpt": "if if x &lt; 0: x = 0 print('Negative changed to zero') elif x == 0: print('Zero') else: //Optional print('More') for statement words = ['cat', 'window', 'defenestrate'] //Iterate...",
     "headings": [
@@ -5936,6 +6054,12 @@
   },
   {
     "title": "Python",
+    "url": "/Languages/Scripting/Python/",
+    "excerpt": "Introduction: What is Python? Terms / Concepts: Global Interpreter Lock, Memory Management, PEP 8 Control Flow: if, for, match=switch, range() Functions: &ensp; Call by Value, Call...",
+    "headings": []
+  },
+  {
+    "title": "Python",
     "url": "/Languages/Scripting/Python/Introduction.html",
     "excerpt": "What Python is interpreted(executes statement line by line), general Purpose language. Other Interpreted languages: Ruby, R, PHP, JS. Features Python is dynamic typed language Dyna...",
     "headings": [
@@ -5944,12 +6068,6 @@
       "Python is dynamic typed language",
       "virtualenv / virtual enviornment"
     ]
-  },
-  {
-    "title": "Python",
-    "url": "/Languages/Scripting/Python/",
-    "excerpt": "Introduction: What is Python? Terms / Concepts: Global Interpreter Lock, Memory Management, PEP 8 Control Flow: if, for, match=switch, range() Functions: &ensp; Call by Value, Call...",
-    "headings": []
   },
   {
     "title": "Python Terms",
@@ -6039,6 +6157,12 @@
   },
   {
     "title": "React",
+    "url": "/Libraries/React/",
+    "excerpt": "What is React React Terms Components Rendering lists Event Handler Remembering State Sharing data between components React Projects",
+    "headings": []
+  },
+  {
+    "title": "React",
     "url": "/Libraries/React/What_Terms.html",
     "excerpt": "What is React React is a JavaScript library(using component-based approach) for building user interfaces (UIs) How React works React uses a virtual DOM which is a lightweight copy...",
     "headings": [
@@ -6052,9 +6176,9 @@
     ]
   },
   {
-    "title": "React",
-    "url": "/Libraries/React/",
-    "excerpt": "What is React React Terms Components Rendering lists Event Handler Remembering State Sharing data between components React Projects",
+    "title": "React Native",
+    "url": "/Frameworks/React_Native/components/",
+    "excerpt": "Components FlatList ScrollView, ParallaxScrollView SafeAreaView and SafeAreaProvider Text TextInput ThemedView TouchableOpacity View Props State",
     "headings": []
   },
   {
@@ -6066,12 +6190,6 @@
       "SafeAreaView Component",
       "SafeAreaProvider"
     ]
-  },
-  {
-    "title": "React Native",
-    "url": "/Frameworks/React_Native/components/",
-    "excerpt": "Components FlatList ScrollView, ParallaxScrollView SafeAreaView and SafeAreaProvider Text TextInput ThemedView TouchableOpacity View Props State",
-    "headings": []
   },
   {
     "title": "React Native",
@@ -6148,6 +6266,12 @@
   },
   {
     "title": "React Native Networking",
+    "url": "/Frameworks/React_Native/Networking/",
+    "excerpt": "Navigation between Screens Fetch data from REST endpoint Passing data between Screens",
+    "headings": []
+  },
+  {
+    "title": "React Native Networking",
     "url": "/Frameworks/React_Native/Networking/Passing data between screens.html",
     "excerpt": "Passing data between screens _layout.tsx Defines the navigation stack (Required) in expo-router. We can provide different screen options here import { Stack } from \"expo-router\"; e...",
     "headings": [
@@ -6156,12 +6280,6 @@
       "index.tsx",
       "ProfileScreen.tsx"
     ]
-  },
-  {
-    "title": "React Native Networking",
-    "url": "/Frameworks/React_Native/Networking/",
-    "excerpt": "Navigation between Screens Fetch data from REST endpoint Passing data between Screens",
-    "headings": []
   },
   {
     "title": "React Native ScrollView",
@@ -6231,10 +6349,9 @@
   {
     "title": "Refresh Token",
     "url": "/Networking/OSI-Layers/Layer-7/HTTP/Refresh_Token.html",
-    "excerpt": "Why JWT Token JWT Token ? JWT token is assigned to a user when user Authenticates and then token is used as Bearer token in every request to access the REST endpoint. Issue with 1...",
+    "excerpt": "Issue with 1 Token System(ie only JWT Token )? Long JWT Token expiry(3 months): &ensp; if JWT token expiry is kept for longer period and token is compromised. Malicious user can at...",
     "headings": [
-      "Why JWT Token",
-      "Issue with 1 Token System(ie only JWT Token)?",
+      "Issue with 1 Token System(ie only JWT Token )?",
       "Refresh Token (uuid)",
       "Flow",
       "Can't Refresh token be Compromised?",
@@ -6326,6 +6443,14 @@
   },
   {
     "title": "Runtimes",
+    "url": "/Async_Programming/Rust/Runtime/",
+    "excerpt": "What is Runtime? Runtime provides: &ensp; Reactor: Support for performing async tasks &ensp; Executor: Support for future Rust does not have a \"built-in\" runtime, but several optio...",
+    "headings": [
+      "What is Runtime?"
+    ]
+  },
+  {
+    "title": "Runtimes",
     "url": "/Async_Programming/Rust/Runtime/Tokio/",
     "excerpt": "(Tasks = Green Thread ) != OS Thread Tasks are not threads, these are light weight threads created by runtime. These are non-blocking & task may or may not execute on seperate thre...",
     "headings": [
@@ -6338,12 +6463,10 @@
     ]
   },
   {
-    "title": "Runtimes",
-    "url": "/Async_Programming/Rust/Runtime/",
-    "excerpt": "What is Runtime? Runtime provides: &ensp; Reactor: Support for performing async tasks &ensp; Executor: Support for future Rust does not have a \"built-in\" runtime, but several optio...",
-    "headings": [
-      "What is Runtime?"
-    ]
+    "title": "Rust",
+    "url": "/Languages/Programming/Rust/",
+    "excerpt": "Why Rust Over C++(Ownership, Borrowing) Arc(Atomically Reference Counted) Automated Tests Cargo What is cargo , Files( Cargo.toml ), Commands ( cargo build , cargo clippy , cargo d...",
+    "headings": []
   },
   {
     "title": "Rust",
@@ -6354,12 +6477,6 @@
       "Faster wrt C++",
       "Smaller binary wrt C++"
     ]
-  },
-  {
-    "title": "Rust",
-    "url": "/Languages/Programming/Rust/",
-    "excerpt": "Why Rust Over C++(Ownership, Borrowing) Arc(Atomically Reference Counted) Automated Tests Cargo What is cargo , Files( Cargo.toml ), Commands ( cargo build , cargo clippy , cargo d...",
-    "headings": []
   },
   {
     "title": "Rust Async Programming",
@@ -6524,7 +6641,7 @@
   {
     "title": "Scripting Languages",
     "url": "/Languages/Scripting/",
-    "excerpt": "Javascript Python",
+    "excerpt": "Python",
     "headings": []
   },
   {
@@ -6564,6 +6681,17 @@
     ]
   },
   {
+    "title": "Secure Shell (SSH)",
+    "url": "/Networking/Terms/SSH/Introduction.html",
+    "excerpt": "SSH (Secure Shell) Cryptographic network protocol that allows you to securely connect to remote computer over internet How SSH works 1. Public Key Authentication 1. Install SSH Ser...",
+    "headings": [
+      "SSH (Secure Shell)",
+      "How SSH works",
+      "1. Public Key Authentication",
+      "2. Certificate based Authentication"
+    ]
+  },
+  {
     "title": "Secure Web Gateway",
     "url": "/System_Design/Scalable/SWG/",
     "excerpt": "What is SWG SASE? , SSE? , SWG is subset of SSE for security. 1. Requirements Functional 1. Filtering and monitoring web traffic to enforce security policies 2. URL Filtering: Some...",
@@ -6580,12 +6708,6 @@
       "Load Balancing",
       "4. HLD"
     ]
-  },
-  {
-    "title": "Security",
-    "url": "/Networking/OSI-Layers/Layer-3/Security/",
-    "excerpt": "Terms Integrity &ensp; Achieved using: &ensp; &ensp; Hashing (SHA256, MD5, Argon2), MAC, HMAC &ensp; &ensp; Signing / Digital Signatures Encryption &ensp; Introduction Symmetric vs...",
-    "headings": []
   },
   {
     "title": "Security Director",
@@ -6668,7 +6790,7 @@
     ]
   },
   {
-    "title": "Signing / Digital Signatures",
+    "title": "Signing, Digital Signatures, ECC, ECDSA, Ed25519, RSA",
     "url": "/Networking/OSI-Layers/Layer-3/Security/Signing.html",
     "excerpt": "Digital Signatures / Signing Hash value which is generated using SIGNING FUNCTION Used for Non-repudiation : &ensp; Non repudiation means party involved in a transaction or communi...",
     "headings": [
@@ -6676,7 +6798,9 @@
       "Algorithms for Generating DS",
       "1. DSA(DIGITAL SIGNATURE ALGO)",
       "2. RSA",
-      "2. ECDSA(ECLIPTIC CURVE DSA)"
+      "3. Elliptic Curve Cryptography (ECC) (y 2 = x 3 + ax +b)",
+      "3a. Ed25519",
+      "3b. ECDSA"
     ]
   },
   {
@@ -6734,6 +6858,15 @@
     "excerpt": "Solana Solana is a high-performance, decentralized blockchain platform designed for fast, scalable, and low-cost digital transactions and applications, including DeFi, NFTs, and We...",
     "headings": [
       "Solana"
+    ]
+  },
+  {
+    "title": "SPIFFE",
+    "url": "/Networking/OSI-Layers/Layer-3/Security/SPIFFE.html",
+    "excerpt": "SPIFFE (Secure Production Identity Framework for Everyone) A open-source standard for securely identifying and authenticating software workloads (such as microservices, containers,...",
+    "headings": [
+      "SPIFFE (Secure Production Identity Framework for Everyone)",
+      "Components of SPIFFE"
     ]
   },
   {
@@ -6880,6 +7013,28 @@
     "headings": []
   },
   {
+    "title": "STL vector",
+    "url": "/Languages/Programming/C++/STL/Containers/Seqeunce_Containers/vector/Functions.html",
+    "excerpt": "Vectors Access v[i] //C++, Pyhon, Go, C# v[i as usize] //Rust Back vector &lt;int&gt; v; //C++ v.back(); let mut v:Vec &lt;i32&gt; = Vec::new(); //Rust v.push(1); v.push(2); if let...",
+    "headings": [
+      "Vectors",
+      "Access",
+      "Back",
+      "Clear",
+      "Create/Initialize",
+      "Delete",
+      "Max",
+      "pop Back. Remove last",
+      "Insert at end",
+      "Iterate, Traverse",
+      "Max element",
+      "Reverse",
+      "Size",
+      "Sort",
+      "Swap"
+    ]
+  },
+  {
     "title": "Stored Procedures Introduction",
     "url": "/System_Design/Concepts/Databases/SQL/PostgreSQL/Stored_Procedures_and_Functions/Stored_Procedures/Introduction.html",
     "excerpt": "Stored Procedure Stored Procedure &ensp; User defined functions stored in database which contains set of SQL statements &ensp; It can accept parameters, return values, and can be u...",
@@ -6923,14 +7078,14 @@
   },
   {
     "title": "SubSequences",
-    "url": "/DS_Questions/Questions/vectors_arrays/SubSequence_SubArray/SubSequence/",
-    "excerpt": "SubSequences Longest Subsequence forming Arithmetic Progression Number of Longest Increasing Subsequence",
+    "url": "/DS_Questions/Questions/vectors_arrays/SubSequence_SubArray/",
+    "excerpt": "SubSequences SubSequences",
     "headings": []
   },
   {
     "title": "SubSequences",
-    "url": "/DS_Questions/Questions/vectors_arrays/SubSequence_SubArray/",
-    "excerpt": "SubSequences SubSequences",
+    "url": "/DS_Questions/Questions/vectors_arrays/SubSequence_SubArray/SubSequence/",
+    "excerpt": "SubSequences Longest Subsequence forming Arithmetic Progression Number of Longest Increasing Subsequence",
     "headings": []
   },
   {
@@ -6989,12 +7144,6 @@
   },
   {
     "title": "System Design",
-    "url": "/System_Design/Scalable/",
-    "excerpt": "Authentication Flow Methods to reach Microservice System Designs: &ensp; Box Design &ensp;Amo Apps: Bump , Tilt &ensp; Data Lineage and Policy Enforcement &ensp; Distributed &emsp;...",
-    "headings": []
-  },
-  {
-    "title": "System Design",
     "url": "/System_Design/",
     "excerpt": "8 Building Blocks of System Design In any system these are majorly 8 building blocks, which can be reused to create a system: 1. Application Server 2. Load Balancers 3. Databases 4...",
     "headings": [
@@ -7002,6 +7151,12 @@
       "System Design Interview Questions",
       "Keep practising these(over & over again):"
     ]
+  },
+  {
+    "title": "System Design",
+    "url": "/System_Design/Scalable/",
+    "excerpt": "Authentication Flow Methods to reach Microservice System Designs: &ensp; Box Design &ensp;Amo Apps: Bump , Tilt &ensp; Data Lineage and Policy Enforcement &ensp; Distributed &emsp;...",
+    "headings": []
   },
   {
     "title": "Tallest Billboard",
@@ -7066,17 +7221,6 @@
   },
   {
     "title": "Terms",
-    "url": "/Networking/OSI-Layers/Layer-7/HTTP/JWT_Token.html",
-    "excerpt": "Json Web Token / oauth_token / auth_token / Bearer Token What? This is open standard (RFC 7519) used for securely transmitting information between two parties as a JSON object. Mos...",
-    "headings": [
-      "Json Web Token / oauth_token / auth_token / Bearer Token",
-      "Disecting token",
-      "Complete Code",
-      "How JWTs are used for authentication"
-    ]
-  },
-  {
-    "title": "Terms",
     "url": "/Networking/Terms/Terms.html",
     "excerpt": "User Agent This is a self-identification string that a software application sends to a web server GET / HTTP/1.1 Host: example.com Headers: User-Agent: ztfp-client/1.0 &lt;&lt;&lt;...",
     "headings": [
@@ -7120,6 +7264,7 @@
     "excerpt": "Testing in Go In Go, testing is usually done by creating files that end with _test.go . These files are compiled together with the main code and can call functions from the package...",
     "headings": [
       "Testing in Go",
+      "Strict Naming Conventions",
       "Simple example"
     ]
   },
@@ -7170,18 +7315,18 @@
   },
   {
     "title": "Threads Processes IPC",
+    "url": "/Threads_Processes_IPC/",
+    "excerpt": "Compared: Thread vs Process , Threads (User Space, Kernel Space, Green Threads), Memory Layout( Process(C++,Rust,Go,Java) , Thread ) OS Thread Creation: CPP(Threadclass, CPP Functo...",
+    "headings": []
+  },
+  {
+    "title": "Threads Processes IPC",
     "url": "/Threads_Processes_IPC/Threads_vs_Processes.html",
     "excerpt": "Threads vs Processes (Mechanisms used for executing code concurrently) Threads(User Space) Processes What Lightweight process within a process.(Since no duplication of process spac...",
     "headings": [
       "Threads vs Processes (Mechanisms used for executing code concurrently)",
       "Why Processes(if they are Heavy wrt Threds?)"
     ]
-  },
-  {
-    "title": "Threads Processes IPC",
-    "url": "/Threads_Processes_IPC/",
-    "excerpt": "Compared: Thread vs Process , Threads (User Space, Kernel Space, Green Threads), Memory Layout( Process(C++,Rust,Go,Java) , Thread ) OS Thread Creation: CPP(Threadclass, CPP Functo...",
-    "headings": []
   },
   {
     "title": "Threat Modelling, OWASP, STRIDE",
@@ -7371,6 +7516,14 @@
     ]
   },
   {
+    "title": "UEM",
+    "url": "/Networking/Terms/UEM/Introduction.html",
+    "excerpt": "UEM(Unified Endpoint Management)",
+    "headings": [
+      "UEM(Unified Endpoint Management)"
+    ]
+  },
+  {
     "title": "Unittest or Pyunit",
     "url": "/Frameworks/Python/Unittest/",
     "excerpt": "Pyunit or Unitest Used to test a unit of source code Features: &ensp; 1. PyUnit is very simple yet very flexible &ensp; 2. Test report formats generated: XML, unittest xml reports...",
@@ -7392,8 +7545,14 @@
   {
     "title": "unordered_map, HashMap",
     "url": "/Languages/Programming/C++/STL/Containers/Associative_Containers/unordered_map/Functions.html",
-    "excerpt": "C++ Rust (use std::collections::HashMap) Python ({} Dictionary) Go Create unordered_map&lt;string, int> um; Empty let hm:HashMap = HashMap::new() Key ,value let hm:HashMap&lt;i32,...",
-    "headings": []
+    "excerpt": "Create // C++ unordered_map&lt;string, int&gt; um; // Rust let hm:HashMap = HashMap::new(); //Empty let hm:HashMap&lt;i32, Vec&lt;i32&gt;&gt; = HashMap::new(); //key,val iter(): is...",
+    "headings": [
+      "Create",
+      "Delete/Erase",
+      "Find",
+      "Insert",
+      "Iterate over elements"
+    ]
   },
   {
     "title": "Unsafe Rust",

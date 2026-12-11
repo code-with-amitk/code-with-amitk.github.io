@@ -260,25 +260,13 @@ Browser-->>User: Display "Hello World"
           <b>How redis cluster client learn the topology?</b><br />
           When the application starts, redis cluster client connects to any
           redis node(redis-cluster.default.svc:6379) and toplology is returned
-          (Slots 0-1000 -&gt; 10.0.0.21, Slots 1001-2000 -&gt; 10.0.0.21)
+          (Keys 0-1000 -&gt; Redis-1(10.0.0.21), keys 1001-2000 -&gt;
+          Redis-2(10.0.0.21))
         </p>
-        <pre><code class="language-css">
-/////////////// Application Server POD Code /////////////////
-app() {
-    GET(timeline:100)
-}
-
-Redis Client 
-GET() {
-  slot_hash = CRC16("timeline:100") % 16384      //slot_hash = 990
-}
-
-Client already knows
-Node          Slots
-Master 1      0-1000
-Master 2      1001-2000
-/////////////////////////////////////////////////////////////
-</code></pre>
+        <pre><code class="language-css">Redis Client already knows
+Node                Slots
+Redis Master 1      0-1000
+Redis Master 2      1001-2000</code></pre>
 
         <h3 id="hash-calc">Hash calculation on Redis</h3>
         <div class="mermaid-wrap">
@@ -300,7 +288,7 @@ Note over App: Create string "timeline:1"
 
 App->>Client: GET("timeline:1")
 
-Note over Client: Compute CRC16("timeline:1")<br/>CRC16 % 16384 = Hash(12553)
+Note over Client: Compute Hash("timeline:1")=10001<br>Server 3
 
 Note over Client: Hash Table<br>Slot Cache<br/>0-5000 → Master1(10.0.0.1:6379)<br/>5001-10000 → Master2(10.0.0.2:6379)<br/>10001-16383 → Master3(10.0.0.3:6379)
 
