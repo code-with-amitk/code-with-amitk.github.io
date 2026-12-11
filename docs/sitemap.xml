@@ -703,6 +703,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://code-with-amitk.github.io/Languages/Programming/C-Sharp/Concepts.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://code-with-amitk.github.io/Languages/Programming/C-Sharp/Functions.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://code-with-amitk.github.io/Languages/Programming/C-Sharp/Introduction.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://code-with-amitk.github.io/Languages/Programming/C</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -1004,7 +1022,7 @@
   </url>
   <url>
     <loc>https://code-with-amitk.github.io/Languages/Programming/C%2B%2B/STL/Containers/Seqeunce_Containers/vector/Functions.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2237,6 +2255,12 @@
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://code-with-amitk.github.io/Networking/JumpCloud/Introduction.html</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://code-with-amitk.github.io/Networking/Networking_Devices</loc>

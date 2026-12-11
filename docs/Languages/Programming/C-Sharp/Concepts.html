@@ -1,0 +1,161 @@
+<!doctype html>
+<html>
+  <head>
+    <title>INumber, System.Int32</title>
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Languages/Programming/C-Sharp/Concepts.html"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/prism.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <!--See .navbar in styles.css-->
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Our team</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/Languages/Programming/C-Sharp/">Back</a></li>
+        <li>
+          <form>
+            <input type="search" name="q" placeholder="Search site" />
+            <input type="submit" value="Go!" />
+          </form>
+        </li>
+      </ul>
+    </nav>
+
+    <aside class="sidebar">
+      <a href="#helloworldcode">Hello World Code</a>
+      <a href="#vars">Variables</a>
+      <ul>
+        <li><a href="#alias">alias</a></li>
+        <li><a href="#INumber">INumber&lt;T&gt</a></li>
+      </ul>
+      <a href="#const">Constants</a>
+      <a href="#namespace">namespace</a>
+    </aside>
+
+    <article style="margin-left: 200px">
+      <h1 id="helloworldcode">Hello World Code</h1>
+      <pre><code class="language-css">
+using System;         // System namespace. class keyword is used from this namespace.
+namespace HelloWorld
+{
+  class Program
+  {
+    static void Main(string[] args)
+    {
+      Console.WriteLine("Hello World!");    // Console is class defined in System namespace.
+    }
+  }
+}
+      </code></pre>
+
+      <h1 id="vars">Variables</h1>
+      <p>int, double, char, string, bool</p>
+      <pre><code class="language-css">
+int myNum = 5;              // alias for struct System.Int32
+byte                        // System.Byte
+short                       // System.Int16
+double myDoubleNum = 5.99D; // System.Double
+char myLetter = 'D';
+bool myBool = true;
+string name = "John";
+Console.WriteLine(name);
+      </code></pre>
+
+      <h3 is="alias">int is alias of struct System.Int32</h3>
+      <p>
+        C# uses name aliases from
+        <a href="Introduction.html">.Net framework</a>, because writing int x =
+        5; is much faster/cleaner to read/write System.Int32 x = 5<br />
+        <a href="Introduction.html"
+          >Because multiple languages run on .NET (C#, F#)</a
+        >, they all need to agree on what a "32-bit integer" is so they can
+        share data seamlessly. In C#, it is called int. In Visual Basic, it is
+        called Integer. Under the hood, both translate to System.Int32.<br />
+        Other variables<br />
+        Because int is actually a .NET struct (System.Int32), a simple number in
+        C# isn't just raw data—it is an object with built-in methods. This is
+        why you can do things like <code>ToString()</code> directly on a number.
+      </p>
+
+      <h3 id="INumber">INumber&lt;T&gt; (Generic/Template interface)</h3>
+      <p>
+        INumber&lt;T&gt; is just a templated interface provided by .Net 7, which
+        can take System.Int16(ie short), System.Double(ie double),
+        System.Int32(ie int) and normal operations * / - + can be performed on
+        types.<br />
+        .Net 6 did not had it
+      </p>
+
+      <h1 id="const">Constants</h1>
+      <p>unchangeable and read-only</p>
+      <pre><code class="language-css">const int myNum = 15;
+myNum = 20; // error</code></pre>
+
+      <h2 is="namespace">namespace</h2>
+      <p>
+        When namespace is declared in start of file, everything declared in file
+        falls into that naemspace
+      </p>
+      <pre><code class="language-css">
+namespace MyNamespace;  // Applies to everything that follows in the file. 
+
+class Class1 {}         // inside MyNamespace
+class Class2 {}         // inside MyNamespace 
+      </code></pre>
+
+      <h2>using keyword</h2>
+      <p>
+        Tells the compiler where to look for classes so you don't have to type
+        their full namespace every time.<br />
+        For example, using System; lets you write
+        <code>Console.WriteLine()</code> instead of
+        <code>System.Console.WriteLine()</code>. Normally, a using statement
+        only works inside the single file where it is written.<br />
+        <b>global using:</b> A modifier that changes the scope of using from one
+        single file to every file in the entire project.
+      </p>
+      <pre><code>
+// Imagine you have a project with 3 files: GlobalUsings.cs, Program.cs, and UserService.cs.
+
+// File 1: Program.cs
+
+using System;
+using System.Collections.Generic;
+Console.WriteLine("Hello");
+
+// File 2: UserService.cs
+using System;                      /////////////////////// Repeated!
+using System.Collections.Generic;  ////////////////////// Repeated!
+public class UserService
+{
+    public List &lt;string&gt; Users = new();
+}
+
+THE CLEAN WAY:
+You create one dedicated file (commonly named GlobalUsings.cs) and declare your common namespaces there:
+// File 1: GlobalUsings.cs
+global using System;
+global using System.Collections.Generic;
+
+// Now, all other files in your project can use Console directly without writing using at the top:
+// File 2: Program.cs (No using statements needed!)
+Console.WriteLine("Hello");
+var items = new List &lt;string&gt;();
+      </code></pre>
+
+      <h2 id="deconstruction">Deconstruction</h2>
+      <pre><code class="language-css">
+var point = (3, 4); 
+double x = 0; 
+(x, double y) = point;
+      </code></pre>
+    </article>
+    <script src="/scripts/prism.js"></script>
+  </body>
+</html>

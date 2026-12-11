@@ -48,17 +48,38 @@
         the test functions.
       </p>
 
+      <h2>Strict Naming Conventions</h2>
+      <p>
+        <b>1. Test File Name:</b> Must end with _test.go (e.g., main_test.go,
+        math_test.go).<br />
+        <b>2. Test Function Name:</b> Must start with the prefix
+        <b>Test</b> followed by a word or phrase<br />
+        <b>3. Test Function Signature:</b> Must accept a single pointer
+        parameter of type <b>*testing.T</b> and return nothing
+      </p>
+      <pre><code class="language-css">
+func TestAdd(t *testing.T) {
+    // test logic
+}
+      </code></pre>
+      <p><b>4. Imports:</b> Must import the "testing"</p>
+
       <h3 id="example">Simple example</h3>
 
-      <pre><code class="language-go">package mymath
+      <pre><code class="language-css">
+$ go mod init myapp
+$ cat go.mod
+module myapp
+go 1.24.3
 
+$ cat main.go
+package main
 func Add(a, b int) int {
     return a + b
 }
 
-$ cat mathutils_test.go
-
-package mymath
+$ cat main_test.go
+package main
 import "testing"
 
 func TestAdd(t *testing.T) {
@@ -68,7 +89,14 @@ func TestAdd(t *testing.T) {
     if got != want {
         t.Fatalf("Add(2, 3) = %d; want %d", got, want)
     }
-}</code></pre>
+}
+
+$ go test -v
+=== RUN   TestAdd
+--- PASS: TestAdd (0.00s)
+PASS
+ok      myapp   0.001s
+</code></pre>
     </article>
     <script src="/scripts/prism.js"></script>
   </body>

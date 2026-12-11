@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>SPIFFE</title>
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Networking/OSI-Layers/Layer-3/Security/SPIFFE.html"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <!--See .navbar in styles.css-->
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Our team</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/Networking/OSI-Layers/">Back</a></li>
+        <li>
+          <form id="searchForm">
+            <input
+              type="search"
+              id="searchInput"
+              name="q"
+              placeholder="Search site"
+            />
+            <input type="submit" value="Go!" />
+          </form>
+        </li>
+      </ul>
+    </nav>
+
+    <aside class="sidebar">
+      <!--See .sidebar in styles.css-->
+      <a href="#what">SPIFFE ?</a>
+    </aside>
+
+    <article style="margin-left: 200px">
+      <h1 id="what">
+        SPIFFE (Secure Production Identity Framework for Everyone)
+      </h1>
+      <p>
+        A open-source standard for securely identifying and authenticating
+        software workloads (such as microservices, containers, or AI agents).<br />
+        It replaces static secrets—like hardcoded passwords, long-lived API
+        keys, or IP-based access lists—with short-lived cryptographic
+        identities(eg: Hashes)
+      </p>
+
+      <h2 id="Components">Components of SPIFFE</h2>
+      <p>
+        <b>SPIFFE ID:</b> A unique URI string that identifies a specific
+        workload (e.g., spiffe://example.org/billing/payments)<br />
+        <b>SVID (SPIFFE Verifiable Identity Document):</b> A short-lived,
+        cryptographically signed document that proves the SPIFFE ID. It comes in
+        two standard formats:<br />
+        • X.509-SVID: A digital certificate used for mutual TLS (mTLS)
+        connections between services.<br />
+        •
+        <a href="/Networking/OSI-Layers/Layer-7/HTTP/JWT_Token.html">JWT</a
+        >-SVID: A short-lived JWT issued to the workload(eg: container) by a
+        trusted authority (like a SPIRE server or CyberArk's Secure Workload
+        Access control plane).<br />
+        <b>Workload API:</b> A local, platform-agnostic interface (typically a
+        Unix domain socket) that a workload calls to automatically fetch and
+        rotate its SVID without needing pre-configured secrets.<br />
+        <b>Trust Domain:</b> An administrative security boundary (the domain
+        name embedded in the SPIFFE ID) under which identities are issued and
+        trusted.
+      </p>
+    </article>
+  </body>
+</html>

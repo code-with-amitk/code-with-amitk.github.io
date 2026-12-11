@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+  <head>
+    <title>JumpCloud</title>
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Networking/JumpCloud/Introduction.html"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="images/yda-logo-removebg-small.jpg"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Our team</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/Networking/index.html">Back</a></li>
+        <li>
+          <form id="searchForm">
+            <input
+              type="search"
+              id="searchInput"
+              name="q"
+              placeholder="Search site"
+            />
+            <input type="submit" value="Go!" />
+          </form>
+        </li>
+      </ul>
+    </nav>
+
+    <aside class="sidebar">
+      <a href="#what">JC?</a>
+      <a href="#vs">SSE vs JC</a>
+
+      <a href="#uc">Usecase</a>
+    </aside>
+
+    <article style="margin-left: 200px">
+      <h1 id="what">Jumpcloud = IAM + UEM</h1>
+      <p>
+        Jumpcloud calls itself as Cloud Directory Platform + DaaS(Directory as a
+        Service). JC does the following<br />
+      </p>
+      <table>
+        <tr>
+          <th>Access Management</th>
+          <th>Device Management</th>
+          <th>Platform Management</th>
+        </tr>
+        <tr>
+          <td>
+            PAM, SSO, Cloud LDAP, Cloud Radius,<br />
+            MFA, Password Vault, Conditional Access, Access Request<br />
+            Directory Insights, Jumpcloud PLI, Certification
+          </td>
+          <td>
+            UEM, Remote Access, Patch Management, Windows Management<br />
+            Apple MDM, Linux Management, Andriod EMM, Asset Management<br />
+            System Insights
+          </td>
+          <td>
+            API Services, SaaS Management, Shadow AI Governance, AI Assistant,
+            WorkFlow, Application Catalog
+          </td>
+        </tr>
+      </table>
+
+      <h1 id="comp">JC vs Netskope</h1>
+      <table>
+        <tr>
+          <th></th>
+          <th>Netskope = Network Security(SASE/SSE)</th>
+          <th>JC = Identity & Device Management(IAM, UEM, DaaS)</th>
+        </tr>
+        <tr>
+          <td>Vendors</td>
+          <td>Netskope, ZScaler, Palto Alto, Cloudflare</td>
+          <td>Jumpcloud, Okta, Microsoft Entra ID</td>
+        </tr>
+        <tr>
+          <td>Job</td>
+          <td>
+            <a href="/Networking/Terms/DLP.html">DLP(Data leak)</a>, TSS(Threat
+            Scan. Does packet has Malware)
+          </td>
+          <td>Authenticates using Passwords, MFA, SSH Keys etc</td>
+        </tr>
+        <tr>
+          <td>Plane</td>
+          <td>Data Plane. User traffic passes via SWG</td>
+          <td>Control Plane. Login tokens, policy updates</td>
+        </tr>
+      </table>
+
+      <h1 id="uc">Jumpcloud Usecase</h1>
+      <h3>1. ssh access provided to new User</h3>
+      <p>
+        Suppose a employee(Rahul) joins a organization(ABC Corp), Org has
+        50(Linux servers), 30(SaaS Apps: Jira, AWS, Slack). rahul is provided
+        laptop where he generates ssh public, pvt, keypair.
+        <a href="/Networking/Terms/SSH/Introduction.html">How ssh works?</a
+        ><br />
+        <b>Without Jumpcloud</b><br />
+        <u>Onboarding:</u> ssh to 50 linux server. Run
+        <code>useradd rahul; cp ssh-pub-key ~/.ssh/authorized_keys</code><br />
+        <u>Offboarding:</u> Rahul leaves company, Email is disabled. But from
+        server-37, his account is not removed, He can ssh using public,pvt keys
+        & delete DB.
+      </p>
+
+      <h3>ssh access provided to new User</h3>
+    </article>
+  </body>
+</html>

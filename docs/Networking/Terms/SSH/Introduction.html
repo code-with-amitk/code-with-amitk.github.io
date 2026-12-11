@@ -1,0 +1,243 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Secure Shell (SSH)</title>
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Networking/Terms/SSH/Introduction.html"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/prism.css" />
+    <link rel="stylesheet" href="/css/mermaid.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Our team</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/Networking/">Back</a></li>
+        <li>
+          <form id="searchForm">
+            <input
+              type="search"
+              id="searchInput"
+              name="q"
+              placeholder="Search site"
+            />
+            <input type="submit" value="Go!" />
+          </form>
+        </li>
+      </ul>
+    </nav>
+
+    <aside class="sidebar">
+      <a href="#what">What is SSH</a>
+      <a href="#how">How SSH works</a>
+      <ul>
+        <li><a href="#public">1. Public Key Authentication</a></li>
+        <li><a href="#cert">2. Certificate based Authentication</a></li>
+      </ul>
+    </aside>
+
+    <article style="margin-left: 200px">
+      <h1 id="what">SSH (Secure Shell)</h1>
+      <p>
+        Cryptographic network protocol that allows you to securely connect to
+        remote computer over internet
+      </p>
+
+      <h1 id="how">How SSH works</h1>
+      <h2 id="public">1. Public Key Authentication</h2>
+      <table>
+        <tr>
+          <td>
+            <p>
+              <b>1. Install SSH Server</b>
+            </p>
+            <pre><code class="language-css">
+// ssh server
+sudo apt update
+sudo apt install openssh-server tcpdump wireshark
+sudo service ssh start
+$ sudo ss -tlnp | grep :22
+LISTEN 0      128           0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=45034,fd=3))
+LISTEN 0      128              [::]:22            [::]:*    users:(("sshd",pid=45034,fd=4))
+</code></pre>
+
+            <p>
+              <b>2. Create Public,Pvt key pair on SSH Client</b>
+            </p>
+            <pre><code class="language-css">
+// ssh client
+~/.ssh$ ssh-keygen -o
+Generating public/private rsa key pair.
+Enter file in which to save the key (/home/amit/.ssh/id_rsa): lab_test
+~/.ssh$ cat lab_test.pub
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABA..
+        </code></pre>
+
+            <p>
+              <b>3. Copy Public key to authorized_keys on SSH Server:</b> So
+              that server can trust client
+            </p>
+            <pre><code class="language-css">
+// ssh server
+// Configure the server to trust your public key
+~/.ssh$ touch ~/.ssh/authorized_keys
+~/.ssh$ cat ~/.ssh/lab_test.pub >> ~/.ssh/authorized_keys
+~/.ssh$ chmod 600 ~/.ssh/authorized_keys
+</code></pre>
+
+            <p>
+              <b>4. Connect using Public key to server</b><br />
+              - Client connects using public key to server<br />
+              - Server checks whether public key is in authorized_keys, if
+              present<br />
+              - server sends a challenge to client. Client calculates hash using
+              pvt key & send to server<br />
+              - server validates the signed challenge using public key & allows
+              login
+            </p>
+            <pre><code class="language-css">
+// ssh client
+// Connect using public-key authentication
+$ ssh -vvv -i ~/.ssh/lab_test -o IdentitiesOnly=yes
+  -o PreferredAuthentications=publickey -o PasswordAuthentication=no
+  localhost
+Offering public key: /home/user/.ssh/lab_test
+Server accepts key
+sign_and_send_pubkey: signing using ssh-ed25519
+Authenticated to localhost using "publickey".
+      </code></pre>
+          </td>
+          <td>
+            <b>Client establishes a TCP connection to server port 22</b><br />
+            <img
+              src="https://images.openai.com/static-rsc-4/MC8lyEMzMPsT7J3MpnxW2wO4jD3RfjHf0iHSsGCBCMUwOMj-xMzQ6Rv3SYjv6TBpAOPulwHmPm_QNwoPb1dx7crzPInQ-jfJNnyBo7wfREKcgyfqcN0XUaEJIbGL_Djzst6r8zllSjH8DHpT7F0GX8WUISOJubG1Ik07V6J3ZK2_MJyA4t9OtUaVv5l7dfBE?purpose=fullsize"
+              alt="ssh exchange"
+              style="width: 600px; height: 400px"
+            />
+            <br />
+            <div class="mermaid-wrap">
+              <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor SSH Client
+    participant Server as Server:22
+
+    Note over Client,Server: TCP 3-Way Handshake
+    Client->>Server: SYN
+    Server-->>Client: SYN, ACK
+    Client->>Server: ACK
+
+    Note over Client,Server: SSH Protocol Identification
+    Client->>Server: SSH-2.0-OpenSSH_8.9p1
+    Server-->>Client: ACK
+    Server-->>Client: SSH-2.0-OpenSSH_8.9p1
+    Client->>Server: ACK
+
+    Note over Client,Server: Key Exchange & Encryption Setup
+    Client->>Server: Key exchange init (DH Key exchange)
+    Server-->>Client: Key exchange init (DH Key exchange)
+    
+    Note over Client,Server: Derive session keys
+    
+    rect rgb(200, 225, 255)
+        Note over Client,Server: Encrypted Channel Established
+    end
+        </pre
+              >
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <h2 id="cert">2. Certificate based Authentication</h2>
+      <p>1. User(SSH Client) generates its public/pvt SSH key pair locally</p>
+      <pre><code class="language-css">
+$ ssh-keygen
+$ ls ~/.ssh
+-rw------- 1 amit amit  2590 Nov  7 18:03 lab_test
+-rw-r--r-- 1 amit amit   563 Nov  7 18:03 lab_test.pub
+      </code></pre>
+
+      <p>
+        2. Certificate Authority (CA) generates its Own public,pvt keypair and
+        its own Root Signed Certificate.<br />
+        Copy it to each target server as /etc/ssh/jit_ca.pub, then set ownership
+        and permissions:
+        <code
+          >sudo install -o root -g root -m 0644 jit_ca.pub
+          /etc/ssh/jit_ca.pub</code
+        >
+      </p>
+      <pre><code class="language-css">// On Root CA
+$ cat jit-ca.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICZ/tXthoA8Qlthfz5UmTO5cmYOfKor4cJ5BMylm+MCa
+
+// On Linux Server
+cp jit_ca.pub /etc/ssh/jit_ca.pub
+chmod 0644 jit_ca.pub
+$ vim /etc/ssh/sshd_config
+ TrustedUserCAKeys /etc/ssh/jit_ca.pub
+$ systemctl reload sshd</code></pre>
+
+      <p>
+        3. SSH Client requests Certificate for 15 min duration. SSH Client
+        provides following
+      </p>
+      <pre><code class="language-css">1. SSH Client public key
+2. Username for login to SSH Server
+3. SSH server hostname</code></pre>
+
+      <p>4. CA provides certificate with 15 minutes expiry</p>
+      <pre><code class="language-css">
+$ ssh-keygen -Lf $HOME/.ssh/jit/jit-cert.pub
+/home/amit/.ssh/jit/jit-6b295fb4bdd9c71a-cert.pub:
+  Type: ssh-rsa-cert-v01@openssh.com user certificate
+  Public key: RSA-CERT SHA256:gMhzOrlwd421XYnJeR09BS0wIXBDo2eUZf0WkmIwHjc
+  Signing CA: ED25519 SHA256:9ZuL9+obyhSfxIOPmUav7IlgiqXk26aulTybgWcDLrM (using ssh-ed25519)
+  Key ID: "amit"
+  Serial: 1
+  Valid: from 2026-11-10T16:06:00 to 2026-11-10T16:22:00
+    :
+    amit
+  Critical Options: (none)
+  Extensions:
+    permit-pty
+
+// Format of certificate
+Type: 
+  Format of the SSH certificate. Contains RSA public key wrapped in an OpenSSH version 1 user certificate structure.
+  @openssh.com suffix is just a namespace format used by OpenSSH to define its proprietary standards.
+Public key:
+  This is SHA256 cryptographic fingerprint(HASH) of your Client's public key. Base64(SHA256(Client's Public Key))
+Extensions: 
+  permit-pty: 
+    - Server to grant Pseudo-Terminal (PTY) when you connect to the server.
+    - Because it is present, you are allowed to log into the terminal normally, see a command prompt (ubuntu@server:~$),
+        </code></pre>
+
+      <p>5. Login to SSH Server using certificate</p>
+      <pre><code class="language-css">
+$ ssh -i private_key_file -o "CertificateFile=$HOME/.ssh/jit/jit-cert.pub" amit@localhost
+        </code></pre>
+
+      <p>
+        Why <code>private_key_file</code> is provided in ssh command for
+        login?<br />
+        - When you try to authenticate, the server challenges your SSH client to
+        sign a data using your private key.<br />
+        - The server then uses the public key embedded inside the certificate to
+        verify that signature.<br />
+        - If you do not pass the private key, the client cannot sign the
+        challenge, and authentication fails.
+      </p>
+    </article>
+
+    <script type="module" src="/scripts/prism.js"></script>
+    <script type="module" src="/scripts/mermaid-init.js"></script>
+  </body>
+</html>

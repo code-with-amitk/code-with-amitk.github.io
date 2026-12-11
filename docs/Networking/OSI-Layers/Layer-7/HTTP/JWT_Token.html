@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
   <head>
-    <title>Terms</title>
+    <title>JWT, SVID</title>
     <link
       rel="canonical"
       href="https://code-with-amitk.github.io/Networking/OSI-Layers/Layer-7/HTTP/JWT_Token.html"
@@ -34,116 +34,106 @@
     </nav>
 
     <aside class="sidebar">
-      <a href="#jwt">Json Web Token</a>
-      <a href="#inside">Disecting token</a>
-      <a href="#authenticatetorestful">JWT Authentication to RESTFul APIs</a>
+      <a href="#jwt">JWT(Json Web Token)</a>
+      <ul>
+        <li><a href="#works">How JWT works</a></li>
+        <li><a href="#Flow">Flow</a></li>
+      </ul>
+      <a href="#jwks">JWKS (JSON Web Key Set)</a>
     </aside>
 
     <main style="margin-left: 200px">
-      <h2 id="jwt">Json Web Token / oauth_token / auth_token / Bearer Token</h2>
-      <dl>
-        <b>What?</b>
-        This is open standard (RFC 7519) used for securely transmitting
-        information between two parties as a JSON object. Mostly used for
-        authentication.
-        <br />
+      <h1 id="jwt">JWT(Json Web Token) / Bearer Token</h1>
+      <p>
+        Server provides JWT token to user upon successful authentication.<br />
+        User will add this token into <code>Bearer Token</code> for successive
+        request to access the REST endpoint.
+      </p>
+      <pre><code>GET test.com HTTP/1.1\r\n
+Host: example.com\r\n
+Authorization: Bearer Token</code></pre>
 
-        <b>Usage?</b>
-        For authentication on the web, ie authentication to RESTFul API
-      </dl>
-
-      <h2 id="inside">Disecting token</h2>
-      <dl>
-        A JWT is assigned to user as a authentication token<br />
-        JWTs consist of three parts: (header . payload . signature)
-      </dl>
+      <h2 id="works">How JWT works</h2>
+      <h3>1. JWT is Generated (At Login) & sent to Client</h3>
+      <p>
+        JWT consists of 3 parts header, payload, signature(ie Hash)<br />
+        How
+        <a href="/Networking/OSI-Layers/Layer-3/Security/Hash%20MAC.html#hmac"
+          >HMAC-SHA256</a
+        >
+        Works
+      </p>
       <pre><code class="language-css">
-jwt-token = header.payload.signature
-{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6IiIsImV4cCI6MTc0MDU1OTk2NX0.Dck0cV04Vv7G6ciMt2qvE5_fS2ZMpl5aFuXwKNnD3M0"}
+Client provides correct username, password, Now server is generating the JWT token.
+Server follows these steps:
 
-struct header_st = {"alg": "HS256", "typ": "JWT"}
-header = base64Encode(header_st)
+// 1. Encode Header 
+header = {"alg": "HS256", "typ": "JWT"}
+Base64(header) = encodedHeader      // Note: Base64Url is not encryption. Anyone can decode and read data
 
-struct payload_st(anything) = {
-		Email:    email,
-		TenantID: tenant,
-		IsOwner:  owner,
-		Trid:     trid,
-		ExpiresAt: string
-	}
-payload = base64Encode(payload_st)
+// 2. Encode Payload
+{
+  "Email": "alice@example.com",         // Client email
+  "TenantID": "tenant_987",
+  "IsOwner": true,
+  "Trid": "tr_12345",
+  "ExpiresAt": "2026-11-16T18:30:00Z"
+}
+Base64(Payload) = encodedPayload
 
-Signature = HMAC_SHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload), secret)
-    </code></pre>
+// 3. Calculate Hash of (Header.Payload+secret) using Hash Method(HMAC_SHA256)
+HMAC_SHA256(HHH + "." + PPP, secret) = Hash/encodedSignature      // HMAC-SHA256 is Hash calculated with secret(Check how it works)
 
-      <h3>Complete Code</h3>
+JWT = encodedHeader + "." + encodedPayload + "." + Hash/encodedSignature</code></pre>
+
+      <h3>2. JWT Validation (On Every API Request)</h3>
       <pre><code class="language-css">
-      package main
+Client want to access a rest-endpoint and provides JWT token in Authorization header to server
 
-      import (
-        "crypto/hmac"
-        "crypto/sha256"
-        "encoding/base64"
-        "encoding/json"
-        "fmt"
-        "strings"
-        "time"
-      )
-      
-      var jwtSecret = []byte("your-secret-key") // Use the same secret key
-      
-      // Function to base64 URL encode a string
-      func base64UrlEncode(data []byte) string {
-        return strings.TrimRight(base64.URLEncoding.EncodeToString(data), "=")
-      }
-      
-      // Function to create JWT header manually
-      func JWTHeader() string {
-        header := map[string]string{
-          "alg": "HS256",
-          "typ": "JWT",
-        }
-        headerJSON, _ := json.Marshal(header)
-        return base64UrlEncode(headerJSON)
-      }
+GET /rest-endpoint HTTP/1.1\r\n
+Host: example.com\r\n
+Authorization: Bearer JWT-Token
 
-      // Function to create JWT payload manually
-      func JWTPayload(email string) string {
-        payload := map[string]interface{}{
-          "email": email,
-          "exp":   time.Now().Add(time.Hour * 24).Unix(), // 24-hour expiry
-        }
-        payloadJSON, _ := json.Marshal(payload)
-        return base64UrlEncode(payloadJSON)
-      }
+Received JWT-Token = encodedHeader + "." + encodedPayload + "." + Hash/encodedSignature</code></pre>
 
-      // Function to create JWT signature manually
-      func JWTSignature(email string) string {
-        headerEncoded := JWTHeader()
-        payloadEncoded := JWTPayload(email)
+      <p><b>Steps Server takes to Validate JWT</b></p>
+      <pre><code class="language-css">1. Server strips the "Bearer " prefix and 
+2. Splits the token string at the . character into three parts: encodedHeader, encodedPayload, and encodedSignature
+if (tokens != 3)
+        return "401 Unauthorized"
 
-        signatureInput := headerEncoded + "." + payloadEncoded
-        h := hmac.New(sha256.New, jwtSecret)
-        h.Write([]byte(signatureInput))
-        return base64UrlEncode(h.Sum(nil))
-      }
+3. Base64 decode of header to find Algorithm
+Base64Decode(encodedHeader) = incomingHeader = {"alg": "HS256", "typ": "JWT"}
 
-      func generateManualJWT(email string, owner bool) string {
-        return JWTHeader() + "." + JWTPayload(email) + "." + JWTSignature(email)
-      }
-      
-      func main() {
-        jwt := generateManualJWT("test@example.com")
-        fmt.Println("Generated JWT:", jwt)
-      }
-    </code></pre>
+4. Base64 decode of payload
+Base64Decode(encodedPayload) = incomingPayload = {
+  "Email": "alice@example.com",
+  "TenantID": "tenant_987",
+  "IsOwner": true,
+  "Trid": "tr_12345",
+  "ExpiresAt": "2026-11-16T18:30:00Z"
+}
 
-      <h2 id="authenticatetorestful">How JWTs are used for authentication</h2>
+5. Find Hash using same formula. Use same secret.
+HMAC_SHA256(incomingHeader + "." + incomingPayload, secret) = Hash/expectedSignature
+
+if (Recieved Hash/encodedSignature == Generated Hash/expectedSignature)
+  ok
+else
+  Someone tampered with the payload or header OR
+  signed it with the wrong key
+  Reject
+
+6. Decode Payload and Validate Claims
+  if (ExpiresAt > currentTimeStamp) 
+    reject
+      </code></pre>
+
+      <h1 id="flow">Flow</h1>
       <pre class="mermaid">
         sequenceDiagram
             rect rgb(236, 232, 242)
             participant dns as DNS
-            participant cdn as CDN
             participant ub as User-Browser
             box AWS
             participant lb as LoadBalancer
@@ -152,14 +142,14 @@ Signature = HMAC_SHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload)
             end
             participant idp as IDP
 
-            note over ub: HTTP GET test.com
+            note over ub: GET test.com HTTP/1.1
             ub ->> dns: IP of test.com
-            dns ->> ub: IP of CDN
-            ub ->> cdn: HTTP GET test.com
-            cdn ->> ub: Home Page
+            dns ->> ub: IP of Load Balancer
+            ub ->> lb: GET test.com HTTP/1.1
+            lb ->> ub: Login page
             note over ub: User enters username,pass
-            ub ->> lb: HTTP GET test.com(user,pass)
-            lb ->> as: HTTP GET test.com(user,pass)
+            ub ->> lb: GET test.com HTTP/1.1(user,pass)
+            lb ->> as: GET test.com HTTP/1.1(user,pass)
             as ->> ub: HTTP Redirect http://auth_svc
 
             ub ->> auth: http://auth_svc?user?pass
@@ -173,10 +163,66 @@ Signature = HMAC_SHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload)
 
             note over as: JWT expiry in 5 hours<br>Reissue JWT
         end
-
     </pre>
-    </main>
 
+      <h1 id="jwks">JWKS (JSON Web Key Set)</h1>
+      <p>
+        This is a standardized JSON file format that holds a public keys.
+        Example:
+      </p>
+      <pre><code class="language-css">{
+  "keys": [
+    {
+      "kty": "RSA",                       // Type is RSA
+      "use": "sig",
+      "kid": "key-2026-nov",              // Unique name of key
+      "alg": "RS256",
+      "n": "0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx...",  //n,e mathematical values that make up the public key.
+      "e": "AQAB"
+    },
+    {
+      // Another key
+    }
+  ]
+}</code></pre>
+      <h2>What problem JWKS solves?</h2>
+      <p>
+        <a href="#jwt">JWT token</a> contains (Base64Header + Base64Payload +
+        Hash generated using Secret Key)<br /><br />
+
+        if App Server creates JWT containing the Hash(generated using its secret
+        key), and server only holds the secret key, if client want to access
+        some service using JWT token, that service has to come to App server for
+        JWT validation and it consumes Network Bandwidth and not good solution
+        for real time applications<br />
+        How about App Server generates Public,Pvt key pair using (ssh-keygen)
+        uses Pvt Key for creating JWT Hash and place Public key on
+        webpage(accessible to everyone), if some service want to validate JWT,
+        it just uses Public Key to generate Hash and compare.
+        <br /><br />
+
+        <b>Scenario</b><br />
+        Imagine a Mobile Banking App (Client), an App Server(Identity Provider),
+        and a Payment G/W Service.<br />
+        - App server generated Public Pvt Key pair(pub-key, pvt-key) using
+        <a
+          href="https://git-scm.com/book/en/v2/Git-on-the-Server-Generating-Your-SSH-Public-Key"
+          >ssh-keygen</a
+        >, saves public key(pub-key) in <code>jwks.json</code> file and places
+        on URL <code>https://app-server/jwks.json</code><br />
+        - User Logs into Mobile Banking App, connects to App Server. App server
+        verifies the password, generates <a href="#jwt">JWT</a> using its secret
+        private key(pvt-key) and gives token to Mobile App.<br />
+        - Mobile App sends a request to transfer money to the Payment G/W
+        Service, attaching the JWT token<br />
+        - Now Payment G/W Service verifies the JWT Token: &ensp; Gets public key
+        from <code>https://app-server/jwks.json</code> & calculates Hash using
+        public key HMAC_SHA256(incomingHeader + "." + incomingPayload, pub-key)
+        = calculatedHash<br />
+        &ensp; if (recievedHashinJWT == calculateddHash). JWT is valid Mobile
+        App is allowed to do transaction
+      </p>
+    </main>
     <script type="module">
       import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.7.0/dist/mermaid.esm.min.mjs";
     </script>

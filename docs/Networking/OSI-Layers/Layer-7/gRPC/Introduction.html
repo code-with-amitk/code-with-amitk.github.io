@@ -1,9 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <meta charset="UTF-8" />
     <title>gRPC</title>
-    <link rel="canonical" href="https://code-with-amitk.github.io/Networking/OSI-Layers/Layer-7/gRPC/Introduction.html" />
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Networking/OSI-Layers/Layer-7/gRPC/Introduction.html"
+    />
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/prism.css" />
   </head>
@@ -16,7 +19,7 @@
         <li><a href="#">Our team</a></li>
         <li><a href="#">Projects</a></li>
         <li><a href="/contact.html">Contact</a></li>
-        <li><a href="../../index.html">Back</a></li>
+        <li><a href="/Networking/OSI-Layers/">Back</a></li>
         <li>
           <form id="searchForm">
             <input
@@ -47,96 +50,558 @@
     </aside>
 
     <article style="margin-left: 200px">
-      <h2 id="what">What is gRPC?</h2>
-      <dl>
-        Google Remote Procedure Calls open-source framework for building
-        APIs(similar to REST API).<br />
-        It uses HTTP/2 for transport and Protocol Buffers (Protobuf) for
-        efficient data serialization
-      </dl>
-      <h4 id="rpc">Remote Procedure Call (RPC)</h4>
-      <dl>
+      <h1 id="what">gRPC(Google Remote Procedure Calls)</h1>
+      <p>
+        open-source framework for building APIs(similar to REST API). It uses
+        HTTP/2 for transport and Protocol Buffers (Protobuf) for sending
+        data.<br />
+        <b>Can't we use REST endpoint over HTTP/2(ie no gPRC)?</b> Yes, but we
+        need to define how data is sent over pipe(HTTP/2) eg: Json<br />
+        <b>Remote Procedure Call (RPC)</b>
         A communication model where a client requests a function to run on a
         remote server as if it were local.
-      </dl>
-      <h4 id="protobuf">Protocol Buffers (Protobuf)</h4>
-      <dl>Defines data structures and service interfaces in .proto files</dl>
-      <h4 id="proto">.proto file (contract/interface definition)</h4>
-      <dl>
-        .proto file is a IDL(Interface definition language) or schema definition
-        file. It defines:<br />
+      </p>
+
+      <h3>Advantages</h3>
+      <table>
+        <tr>
+          <th></th>
+          <th>gRPC</th>
+          <th>Other</th>
+        </tr>
+        <tr>
+          <td>Format</td>
+          <td>Binary. Compact wrt Json</td>
+          <td>
+            Json(larger over the wire and slower to parse/serialize than compact
+            binary formats)
+          </td>
+        </tr>
+        <tr>
+          <td>Languages</td>
+          <td>Talk to any language. Python, Java, C++, or Rust</td>
+          <td></td>
+        </tr>
+      </table>
+
+      <h1>Creating gRPC server, Client</h1>
+      <p>Server will send "Hello", when it receives "Hi" from client</p>
+
+      <h3>How it works</h3>
+      <p>
+        Overall this is the process followed. Coder writes a proto file
+        <code>greeter.proto</code> by hand, Then using protoc these 2 files are
+        generated <code>greeter.pb.go</code> & <code>greeter_grpc.pb.go</code
+        ><br />
+        <b>1. Install protoc & grpc plugins:</b> protoc is proto file
+        generator<br />
+        <b>2. Create folders:</b> server, client, proto(This will have protobuf
+        definitions)<br />
+        <b
+          >3. Write Contract File(.proto)/Protocol Buffers definition file by
+          hand:</b
+        ><br />
+        This file is required to be created by hand and contains the contract
+        between server & client. Defines<br />
         1. Services: For example I want to create a service which responds with
         "hello" message. <br />
-        2. Messages: What messages this service can send and recieve<br />
-      </dl>
-
-      <h3><a href="../REST API/index.html#restvsgrpc">REST API vs gRPC</a></h3>
+        2. Messages: What messages this service can send and recieve
+      </p>
       <pre><code class="language-css">
-             REST        gRPC
-Speed        slow        faster
-encoding     text/json   binary(via protobuf)
-Transport    HTTP/1.1     HTTP/2
-      </code></pre>
+// Install protoc-gen-go, protoc-gen-go-grpc plugins for grpc
+go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+export PATH="$PATH:$(go env GOPATH)/bin"
 
-      <h2 id="code">gRPC hello Server</h2>
-      <h3 id="server">gRPC Server</h3>
-      <dl>
-        Implement a gRPC server which responds with "hi", when it recieves
-        "hello".<br />
-        Complete Project Structure:
-      </dl>
+// Create folders
+mkdir -p ~/grpc-go-demo/proto ~/grpc-go-demo/server ~/grpc-go-demo/client
+cd ~/grpc-go-demo
+go mod init grpc-go-demo
+
+// Write proto/greeter.proto by hand
+$ cat proto/greeter.proto
+syntax = "proto3";                              // 1. Use Protocol Buffers version 3 syntax
+package greeter;                                // 2. Logical namespace for this .proto file
+option go_package = "grpc-go-demo/proto;greeterpb"; // 3. Where Go code lives & its Go package name
+
+service Greeter {                               // 4. Name of the RPC service (group of remote methods)
+  rpc SayHello (HelloRequest) returns (HelloReply); // 5. One remote procedure call (RPC) method:
+                                                    //    takes HelloRequest, returns HelloReply
+}
+
+message HelloRequest {                          // 6. Input data structure (like a struct or JSON object)
+  string name = 1;                              //    Field: type = "string", name = "name", tag number = 1
+}
+
+message HelloReply {                            // 7. Output data structure
+  string message = 1;
+}
+      </code></pre>
+      <p>Generate greeter.pb.go, greeter_grpc.pb.go using protoc compiler</p>
       <pre><code class="language-css">
 project/
-├── hello.proto
-├── pb/
-│   ├── hello.pb.go          # Generated messages
-│   └── hello_grpc.pb.go     # Generated gRPC interfaces
-├── server.go                # Your server implementation
-└── client.go               # (Optional) Client example
-      </code></pre>
+├── proto
+|   ├── greeter.proto        # Handwritten
+├── server                # Your server implementation
+└── client               # (Optional) Client example
 
-      <h4 id="steps">Steps of creating server</h4>
-      <dl id="helloproto">
-        <b>1. hello.proto:</b><br />
-        &ensp; Define service and messages in this file<br />
-        &ensp; Suppose server recieves <i>message HelloRequest</i> and responds
-        with
-        <i>message HelloResponse</i>
-      </dl>
-      <pre><code class="language-css">
-// 1. Define service and messages in .proto file
-$ cat hello.proto
-syntax = "proto3";
-package hello;
-option go_package = "./pb";
+$ protoc --go_out=. --go_opt=paths=source_relative   --go-grpc_out=. --go-grpc_opt=paths=source_relative   proto/greeter.proto
 
-service HelloService {
-  rpc hello(HelloRequest) returns (HelloResponse);
-}
+project/
+├── proto
+|   ├── greeter.proto        # Handwritten
+│   ├── greeter.pb.go        # Generated by protoc
+│   └── greeter_grpc.pb.go   # Generated by protoc
+├── server                # Your server implementation
+└── client               # (Optional) Client example</code></pre>
 
-message HelloRequest {
-  string request = 1;
-}
-message HelloResponse {
-  string response = 1;
-}
-    </code></pre>
-
-      <dl>2. Generate .pb.go (ie protobuf code) using protoc compiler</dl>
-      <pre><code class="language-css">
-// 2. Generate .pb.go (ie protobuf code) using protoc compiler
-$ protoc --go_out=. --go-grpc_out=. hello.proto
-$ ls pb
-hello.pb.go  hello_grpc.pb.go
-      </code></pre>
-
-      <dl>
-        3. <b>hello.pb.go</b><br />
-        &ensp; For every message (from
-        <a herf="#helloproto">hello.proto</a> file) 2 things are generated:<br />
+      <p>
+        For every message (from *.proto file) 2 things are generated:<br />
         &emsp; 1. type struct<br />
         &emsp; 2. Methods for Serialization/Deserialization
-      </dl>
+      </p>
+
+      <table>
+        <tr>
+          <td>
+            <pre><code class="language-css">
+cat proto/greeter.pb.go
+// Code generated by protoc-gen-go. DO NOT EDIT.
+// versions:
+//      protoc-gen-go v1.36.12
+//      protoc        v3.12.4
+// source: proto/greeter.proto
+
+package greeterpb
+
+import (
+        protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+        protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+        reflect "reflect"
+        sync "sync"
+        unsafe "unsafe"
+)
+
+const (
+        // Verify that this generated code is sufficiently up-to-date.
+        _ = protoimpl.EnforceVersion(20 - protoimpl.MinVersion)
+        // Verify that runtime/protoimpl is sufficiently up-to-date.
+        _ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
+)
+
+type HelloRequest struct {
+        state         protoimpl.MessageState `protogen:"open.v1"`
+        Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" 
+                                              json:"name,omitempty"`
+        unknownFields protoimpl.UnknownFields
+        sizeCache     protoimpl.SizeCache
+}
+
+func (x *HelloRequest) Reset() {
+        *x = HelloRequest{}
+        mi := &file_proto_greeter_proto_msgTypes[0]
+        ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+        ms.StoreMessageInfo(mi)
+}
+
+func (x *HelloRequest) String() string {
+        return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HelloRequest) ProtoMessage() {}
+
+func (x *HelloRequest) ProtoReflect() protoreflect.Message {
+        mi := &file_proto_greeter_proto_msgTypes[0]
+        if x != nil {
+                ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+                if ms.LoadMessageInfo() == nil {
+                        ms.StoreMessageInfo(mi)
+                }
+                return ms
+        }
+        return mi.MessageOf(x)
+}
+
+// Deprecated: Use HelloRequest.ProtoReflect.Descriptor instead.
+func (*HelloRequest) Descriptor() ([]byte, []int) {
+        return file_proto_greeter_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *HelloRequest) GetName() string {
+        if x != nil {
+                return x.Name
+        }
+        return ""
+}
+
+type HelloReply struct {
+        state         protoimpl.MessageState `protogen:"open.v1"`
+        Message       string                 `protobuf:"bytes,1,opt,name=message,proto3" 
+                                              json:"message,omitempty"`
+        unknownFields protoimpl.UnknownFields
+        sizeCache     protoimpl.SizeCache
+}
+
+func (x *HelloReply) Reset() {
+        *x = HelloReply{}
+        mi := &file_proto_greeter_proto_msgTypes[1]
+        ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+        ms.StoreMessageInfo(mi)
+}
+
+func (x *HelloReply) String() string {
+        return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HelloReply) ProtoMessage() {}
+
+func (x *HelloReply) ProtoReflect() protoreflect.Message {
+        mi := &file_proto_greeter_proto_msgTypes[1]
+        if x != nil {
+                ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+                if ms.LoadMessageInfo() == nil {
+                        ms.StoreMessageInfo(mi)
+                }
+                return ms
+        }
+        return mi.MessageOf(x)
+}
+
+// Deprecated: Use HelloReply.ProtoReflect.Descriptor instead.
+func (*HelloReply) Descriptor() ([]byte, []int) {
+        return file_proto_greeter_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *HelloReply) GetMessage() string {
+        if x != nil {
+                return x.Message
+        }
+        return ""
+}
+
+var File_proto_greeter_proto protoreflect.FileDescriptor
+
+const file_proto_greeter_proto_rawDesc = "" +
+        "\n" +
+        "\x13proto/greeter.proto\x12\agreeter\"\"\n" +
+        "\fHelloRequest\x12\x12\n" +
+        "\x04name\x18\x01 \x01(\tR\x04name\"&\n" +
+        "\n" +
+        "HelloReply\x12\x18\n" +
+        "\amessage\x18\x01 \x01(\tR\amessage2A\n" +
+        "\aGreeter\x126\n" +
+        "\bSayHello\x12\x15.greeter.HelloRequest\x1a\x13.greeter.
+        HelloReplyB\x1eZ\x1cgrpc-go-demo/proto;greeterpbb\x06proto3"
+
+var (
+        file_proto_greeter_proto_rawDescOnce sync.Once
+        file_proto_greeter_proto_rawDescData []byte
+)
+
+func file_proto_greeter_proto_rawDescGZIP() []byte {
+        file_proto_greeter_proto_rawDescOnce.Do(func() {
+                file_proto_greeter_proto_rawDescData = protoimpl.X.CompressGZIP
+                  (unsafe.Slice(unsafe.StringData
+                    (file_proto_greeter_proto_rawDesc), 
+                    len(file_proto_greeter_proto_rawDesc)
+                  )
+                )
+        })
+        return file_proto_greeter_proto_rawDescData
+}
+
+var file_proto_greeter_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_proto_greeter_proto_goTypes = []any{
+        (*HelloRequest)(nil), // 0: greeter.HelloRequest
+        (*HelloReply)(nil),   // 1: greeter.HelloReply
+}
+var file_proto_greeter_proto_depIdxs = []int32{
+        0, // 0: greeter.Greeter.SayHello:input_type -> greeter.HelloRequest
+        1, // 1: greeter.Greeter.SayHello:output_type -> greeter.HelloReply
+        1, // [1:2] is the sub-list for method output_type
+        0, // [0:1] is the sub-list for method input_type
+        0, // [0:0] is the sub-list for extension type_name
+        0, // [0:0] is the sub-list for extension extendee
+        0, // [0:0] is the sub-list for field type_name
+}
+
+func init() { file_proto_greeter_proto_init() }
+func file_proto_greeter_proto_init() {
+        if File_proto_greeter_proto != nil {
+                return
+        }
+        type x struct{}
+        out := protoimpl.TypeBuilder{
+                File: protoimpl.DescBuilder{
+                        GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
+                        RawDescriptor: unsafe.Slice(
+                            unsafe.StringData(file_proto_greeter_proto_rawDesc),
+                            len(file_proto_greeter_proto_rawDesc)
+                        ),
+                        NumEnums:      0,
+                        NumMessages:   2,
+                        NumExtensions: 0,
+                        NumServices:   1,
+                },
+                GoTypes:           file_proto_greeter_proto_goTypes,
+                DependencyIndexes: file_proto_greeter_proto_depIdxs,
+                MessageInfos:      file_proto_greeter_proto_msgTypes,
+        }.Build()
+        File_proto_greeter_proto = out.File
+        file_proto_greeter_proto_goTypes = nil
+        file_proto_greeter_proto_depIdxs = nil
+}
+          </code></pre>
+          </td>
+          <td>
+            <pre><code class="language-css">
+$ cat proto/greeter_grpc.pb.go
+// Code generated by protoc-gen-go-grpc. DO NOT EDIT.
+// versions:
+// - protoc-gen-go-grpc v1.6.2
+// - protoc             v3.12.4
+// source: proto/greeter.proto
+
+package greeterpb
+
+import (
+        context "context"
+        grpc "google.golang.org/grpc"
+        codes "google.golang.org/grpc/codes"
+        status "google.golang.org/grpc/status"
+)
+
+// This is a compile-time assertion to ensure that this generated file
+// is compatible with the grpc package it is being compiled against.
+// Requires gRPC-Go v1.64.0 or later.
+const _ = grpc.SupportPackageIsVersion9
+
+const (
+        Greeter_SayHello_FullMethodName = "/greeter.Greeter/SayHello"
+)
+
+// GreeterClient is the client API for Greeter service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type GreeterClient interface {
+        SayHello(ctx context.Context, in *HelloRequest, opts ...grpc.CallOption) (*HelloReply, error)
+}
+
+type greeterClient struct {
+        cc grpc.ClientConnInterface
+}
+
+func NewGreeterClient(cc grpc.ClientConnInterface) GreeterClient {
+        return &greeterClient{cc}
+}
+
+func (c *greeterClient) SayHello(ctx context.Context, in *HelloRequest, opts ...grpc.CallOption) (*HelloReply, error) {
+        cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+        out := new(HelloReply)
+        err := c.cc.Invoke(ctx, Greeter_SayHello_FullMethodName, in, out, cOpts...)
+        if err != nil {
+                return nil, err
+        }
+        return out, nil
+}
+
+// GreeterServer is the server API for Greeter service.
+// All implementations must embed UnimplementedGreeterServer
+// for forward compatibility.
+type GreeterServer interface {
+        SayHello(context.Context, *HelloRequest) (*HelloReply, error)
+        mustEmbedUnimplementedGreeterServer()
+}
+
+// UnimplementedGreeterServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedGreeterServer struct{}
+
+func (UnimplementedGreeterServer) SayHello(context.Context, *HelloRequest) (*HelloReply, error) {
+        return nil, status.Error(codes.Unimplemented, "method SayHello not implemented")
+}
+func (UnimplementedGreeterServer) mustEmbedUnimplementedGreeterServer() {}
+func (UnimplementedGreeterServer) testEmbeddedByValue()                 {}
+
+// UnsafeGreeterServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to GreeterServer will
+// result in compilation errors.
+type UnsafeGreeterServer interface {
+        mustEmbedUnimplementedGreeterServer()
+}
+
+func RegisterGreeterServer(s grpc.ServiceRegistrar, srv GreeterServer) {
+        // If the following call panics, it indicates UnimplementedGreeterServer was
+        // embedded by pointer and is nil.  This will cause panics if an
+        // unimplemented method is ever invoked, so we test this at initialization
+        // time to prevent it from happening at runtime later due to I/O.
+        if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+                t.testEmbeddedByValue()
+        }
+        s.RegisterService(&Greeter_ServiceDesc, srv)
+}
+
+func _Greeter_SayHello_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+        in := new(HelloRequest)
+        if err := dec(in); err != nil {
+                return nil, err
+        }
+        if interceptor == nil {
+                return srv.(GreeterServer).SayHello(ctx, in)
+        }
+        info := &grpc.UnaryServerInfo{
+                Server:     srv,
+                FullMethod: Greeter_SayHello_FullMethodName,
+        }
+        handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+                return srv.(GreeterServer).SayHello(ctx, req.(*HelloRequest))
+        }
+        return interceptor(ctx, in, info, handler)
+}
+
+// Greeter_ServiceDesc is the grpc.ServiceDesc for Greeter service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var Greeter_ServiceDesc = grpc.ServiceDesc{
+        ServiceName: "greeter.Greeter",
+        HandlerType: (*GreeterServer)(nil),
+        Methods: []grpc.MethodDesc{
+                {
+                        MethodName: "SayHello",
+                        Handler:    _Greeter_SayHello_Handler,
+                },
+        },
+        Streams:  []grpc.StreamDesc{},
+        Metadata: "proto/greeter.proto",
+}
+          </code></pre>
+          </td>
+        </tr>
+      </table>
+      <p>fetch google grpc, protobuf</p>
+      <pre><code class="language-css">go get google.golang.org/grpc google.golang.org/protobuf</code></pre>
+
+      <p>Write server/main.go and client/main.go</p>
+      <table>
+        <tr>
+          <td>
+            <pre><code class="language-css">
+$ cat server/main.go
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+	"net"
+	"strings"
+
+	greeterpb "grpc-go-demo/proto"
+	"google.golang.org/grpc"
+)
+
+type greeterServer struct {
+	greeterpb.UnimplementedGreeterServer
+}
+
+func (s *greeterServer) SayHello(ctx context.Context, req *greeterpb.HelloRequest) 
+  (*greeterpb.HelloReply, error) {
+	name := strings.TrimSpace(req.GetName())
+	if name == "" {
+		name = "World"
+	}
+	return &greeterpb.HelloReply{
+		Message: fmt.Sprintf("Hello, %s! (from Go gRPC server on Linux)", name),
+	}, nil
+}
+
+func main() {
+	lis, err := net.Listen("tcp", ":50051")
+	if err != nil {
+		log.Fatalf("failed to listen: %v", err)
+	}
+
+	grpcServer := grpc.NewServer()
+	greeterpb.RegisterGreeterServer(grpcServer, &greeterServer{})
+
+	log.Println("Go gRPC server listening on :50051...")
+	if err := grpcServer.Serve(lis); err != nil {
+		log.Fatalf("failed to serve: %v", err)
+	}
+}
+          </code></pre>
+          </td>
+          <td>
+            <pre><code class="language-css">
+$ cat client/main.go
+package main
+
+import (
+	"context"
+	"log"
+	"os"
+	"time"
+
+	greeterpb "grpc-go-demo/proto"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+)
+
+func main() {
+	name := "Linux Gopher"
+	if len(os.Args) > 1 && os.Args[1] != "" {
+		name = os.Args[1]
+	}
+
+	conn, err := grpc.NewClient(
+		"localhost:50051",
+		grpc.WithTransportCredentials(insecure.NewCredentials()),
+	)
+	if err != nil {
+		log.Fatalf("failed to connect: %v", err)
+	}
+	defer conn.Close()
+
+	client := greeterpb.NewGreeterClient(conn)
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	resp, err := client.SayHello(ctx, &greeterpb.HelloRequest{Name: name})
+	if err != nil {
+		log.Fatalf("SayHello failed: %v", err)
+	}
+
+	log.Printf("Server replied: %s", resp.GetMessage())
+}</code></pre>
+          </td>
+        </tr>
+      </table>
+
+      <p>Run server, client in different prompts</p>
+      <table>
+        <tr>
+          <td>
+            <pre><code class="language-css">
+cd ~/grpc-go-demo
+go run ./server
+          </code></pre>
+          </td>
+          <td>
+            <pre><code class="language-css">
+cd ~/grpc-go-demo
+go run ./client "Alice"
+2026/11/28 13:10:10 Server replied: Hello, Alice! (from Go gRPC server on Linux)
+          </code></pre>
+          </td>
+        </tr>
+      </table>
+
+      <h1 id="code">gRPC hello Server</h1>
+
       <pre><code class="language-css">
 $  cat hello.pb.go
 // 1. type struct
@@ -224,56 +689,6 @@ func main() {
     if err := s.Serve(lis); err != nil {
         log.Fatalf("failed to serve: %v", err)
     }
-}
-      </code></pre>
-
-      <h3 id="client">gRPC Client</h3>
-      <dl><b>1. client.go</b></dl>
-      <pre><code class="language-css">
-package main
-
-import (
-    "context"
-    "log"
-    "time"
-
-    pb "your-project/pb"
-    "google.golang.org/grpc"
-    "google.golang.org/grpc/credentials/insecure"
-)
-
-func main() {
-    // 1. Establish connection
-    conn, err := grpc.NewClient(
-        "localhost:50051",
-        grpc.WithTransportCredentials(insecure.NewCredentials()), // For local testing
-        grpc.WithBlock(), // Wait for connection
-    )
-    if err != nil {
-        log.Fatal(err)
-    }
-    defer conn.Close()
-
-    // 2. Create client from generated code
-    client := pb.NewHelloServiceClient(conn)
-
-    // 3. Prepare request using generated type
-    req := &pb.HelloRequest{
-        Request: "World",
-    }
-
-    // 4. Set timeout
-    ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-    defer cancel()
-
-    // 5. Make RPC call
-    resp, err := client.Hello(ctx, req)
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    // 6. Use response
-    log.Printf("Response: %s", resp.GetResponse())
 }
       </code></pre>
     </article>

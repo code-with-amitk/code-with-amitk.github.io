@@ -1,7 +1,7 @@
 <!doctype html>
 <html>
   <head>
-    <title>Ollama</title>
+    <title>Ollama, llama</title>
     <link rel="canonical" href="https://code-with-amitk.github.io/Machine%20Learning/ML_Models/Ollama.html" />
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/prism.css" />
@@ -48,58 +48,97 @@
     <article style="margin-left: 200px">
       <h1 id="what">Ollama (Orchestrator / Inference Engine)</h1>
       <p>
-        Ollama is a model runner (also called an inference engine).
-        <b>Ollama runs the <a href="/Machine Learning/Terms.html#llm">LLM Models</a></b> like: 
-        Llama, Gemma, Phi, qwen etc
+        Ollama is a model runner it runs the <a href="/Machine Learning/Terms.html#llm">LLM Models</a> like: 
+        Llama, Gemma, Phi, qwen etc<br>
+        Ollama can run any LLM which understands GGUF format. Any model which can be converted to GGUF format can be run on ollama<br>
+
+        <b>LLMs can be run on Ollama</b>
       </p>
 
-      <pre><code class="language-css">
-[ Go Client ] 
-       │  (HTTP / JSON REST API)
-       ▼
-[ Ollama Binary (Executable) ] ───(Loads into memory)───► [ Model Weights (Static Data File) ]
-       │
-       ▼  (Performs Matrix Multiplication Math)
-[ CPU / GPU Hardware Compute ]
-      </code></pre>
-
-      <h3 id="any">Can Ollama run any LLM model?</h3>
-      <p>
-        Ollama understands GGUF format. Any model which can be converted to GGUF format.<br />
-        <b>1. Direct Support:</b> Dozens of models (Llama 3, Gemma 2, Mistral, Qwen,
-        DeepSeek). Download and run<br />
-        <b>2. Custom Models:</b> Convert to GGUF format and run.
-      </p>
+      <table>
+        <tr>
+          <th>LLM</th>
+          <th>Size</th>
+          <th>Function</th>
+          <th>Command to Load Model</th>
+        </tr>
+        <tr>
+          <td>nomic-embed text</td>
+          <td>274 MB</td>
+          <td>Input: String (eg: "How are you")<br>
+            Output: 768-dimension vector</td>
+            <td><pre><code>curl.exe http://localhost:11434/api/embed -d "{\"model\": \"nomic-embed-text:latest\", \"keep_alive\": -1}"</code></pre></td>
+        </tr>
+        <tr>
+          <td>llama-3.2: latest</td>
+          <td>2.0 GB</td>
+          <td>Input: User's Query<br>
+            Output: Generic LLM to which query is provided and it answers the response</td>
+            <td><pre><code>curl.exe http://localhost:11434/api/generate -d "{\"model\": \"llama3.2:latest\", \"keep_alive\": -1}"</code></pre></td>
+        </tr>
+        <tr>
+          <td>lllava:latest<br>7-billion-parameter Large Language, Vision Assistant<br><a href="/Machine%20Learning/Terms.html#Modal">Multimodal</a></td>
+          <td>4.7 GB</td>
+          <td>Input: Images, text <br>
+            Output: conversational answers, descriptions, summaries
+          </td>
+          <td><pre><code>curl.exe http://localhost:11434/api/generate -d "{\"model\": \"llava:latest\", \"keep_alive\": -1}"</code></pre></td>
+        </tr>
+        <tr>
+          <td><a href="/Machine%20Learning/Terms.html#Modal">Multimodal</a></td>
+          <td></td>
+          <td>Read text from png/jpg images.
+              Input: Text Images(png/jpg)<br>
+              Output: Text<br>
+            <table>
+              <tr>
+                <th></th>
+                <th>llama3.2-vision:11b (Meta)</th>
+                <th>Qwen2.5-VL (Alibaba)</th>
+              </tr>
+              <tr>
+                <td>Size</td>
+                <td>7.8 GB</td>
+                <td>6 GB</td>
+              </tr>
+              <tr>
+                <td>Architecture</td>
+                <td>mllama</td>
+                <td>qwen25vl</td>
+              </tr>
+              <tr>
+                <td>Image understanding<br>OCR/document extraction</td>
+                <td>Excellent</td>
+                <td>Good</td>
+              </tr>
+            </table>
+          </td>
+          <td><pre><code>curl.exe http://localhost:11434/api/generate -d "{\"model\": \"llama3.2-vision:latest\", \"keep_alive\": -1}"</code></pre></td>
+        </tr>
+      </table>
 
       <h1 id="install">Install, Run Agent in Ollama</h1>
       <pre><code class="language-css">
 ///////// Install /////////
-$ curl -fsSL https://ollama.com/install.sh | sh           // Linux
-// Windows. Download from website and run installer
+$ curl -fsSL https://ollama.com/install.sh | sh                         // Linux
+Download from website(https://ollama.com/download) & install            // Windows
 
 ////////// Run Ollama /////////
-// Linux. olllama is in /etc/systemd/system/ollama.service
+// Linux. ollama is in /etc/systemd/system/ollama.service
 $ sudo systemctl restart | start | status ollama
 // Windows. Start Ollama from Start Menu or Desktop Icon
 
-/////// Download Model /////////
-// Linux, Windows
-$ ollama pull qwen2.5:1.5b 
+$ ollama pull qwen2.5:1.5b                          //Download Model(Linux, Windows)
 
-/////// Run Model ////////////
-$ ollama list
+$ ollama list                                       //Run Model(Linux, Windows)
+
 $ ollama run llama3.2
 Enter /bye in ollama prompt
 
-//////// Check Model is running /////////
-// Linux, Windows
-$ ollama ps
-$ curl http://localhost:11434/api/generate -d '{
-  "model": "qwen2.5:1.5b",
-  "prompt": "Hi",
-  "stream": false
-}'
-      </code></pre>
+$ ollama ps                                         //Check Model is running(Linux, Windows)
+
+// Check Command in Table above to load the model
+</code></pre>
 
       <h3 id="hit">Hit AI Model (qwen's) REST APIs</h3>
       <p>
@@ -189,7 +228,8 @@ indarpur unfollowed for 2 weaks   //Spelling mistake. Area name mistake
 
       <dl><b>Solution</b></dl>
 
-      <h2 id="uninstall">Uninstall Ollama and Qwen</h2>
+      <h1 id="uninstall">Uninstall Ollama and Qwen</h1>
+      <h2>Linux</h2>
       <pre><code class="language-css">
 $ sudo systemctl status ollama
 [sudo] password for amit:
@@ -216,7 +256,19 @@ sudo rm -f /usr/bin/ollama
 sudo rm -rf /usr/share/ollama
 sudo userdel ollama
 sudo groupdel ollama
+      </code></pre>
 
+      <h2>Windows</h2>
+      <pre><code class="language-css">
+Windows Command Prompt
+> ollama list
+NAME                       ID              SIZE      MODIFIED
+llama3.2:latest            a80c4f17acd5    2.0 GB    7 minutes ago
+nomic-embed-text:latest    0a109f422b47    274 MB    8 minutes ago
+llava:latest               8dd30f6b0cb1    4.7 GB    2 months ago
+
+> ollama rm llava:latest
+deleted 'llava:latest'
       </code></pre>
     </article>
 

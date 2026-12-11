@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Arrow</title>
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Languages/Programming/C-Sharp/Functions.html"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/prism.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <!--See .navbar in styles.css-->
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Our team</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/Languages/Programming/C-Sharp/">Back</a></li>
+        <li>
+          <form>
+            <input type="search" name="q" placeholder="Search site" />
+            <input type="submit" value="Go!" />
+          </form>
+        </li>
+      </ul>
+    </nav>
+
+    <aside class="sidebar">
+      <a href="#arrow">Arrow/Lambda</a>
+      <ul>
+        <li><a href="#alias">alias</a></li>
+        <li><a href="#INumber">INumber&lt;T&gt</a></li>
+      </ul>
+      <a href="#const">Constants</a>
+      <a href="#namespace">namespace</a>
+    </aside>
+
+    <article style="margin-left: 200px">
+      <h2 id="arrow">() =&gt; ... / Arrow / Lambda</h2>
+      <table>
+        <tr>
+          <th></th>
+          <th>JavaScript</th>
+          <th>C++</th>
+        </tr>
+        <tr>
+          <td>Declarale, Will not call</td>
+          <td>
+            <pre><code class="language-css">
+fun(a){
+  console.log(a)
+}
+
+() =&gt; fun(1)
+            </code></pre>
+          </td>
+          <td>
+            <pre><code class="language-css">
+void fun(int a) {
+    std::cout &lt;&lt; a;
+}
+
+[]() { fun(1); };
+            </code></pre>
+          </td>
+        </tr>
+        <tr>
+          <td>Assignment & Call</td>
+          <td>
+            <pre><code class="language-css">
+fun(a){
+  console.log(a)
+}
+
+ptr = () =&gt; fun(1) //Assignment
+ptr()   //Calling
+            </code></pre>
+          </td>
+          <td>
+            <pre><code class="language-css">
+void fun(int a) {
+    std::cout &lt;&lt; a;
+}
+
+auto ptr = []() { fun(1); };
+ptr();
+            </code></pre>
+          </td>
+        </tr>
+        <tr>
+          <td>Empty Lambda</td>
+          <td>
+            <pre><code class="language-css">const f = () =&gt; {};</code></pre>
+          </td>
+          <td>
+            <pre><code class="language-css">auto f = []() {};</code></pre>
+          </td>
+        </tr>
+      </table>
+    </article>
+    <script src="/scripts/prism.js"></script>
+  </body>
+</html>

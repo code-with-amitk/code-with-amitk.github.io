@@ -47,6 +47,9 @@
           <li><a href="#TransferEncoding">Transfer-Encoding</a></li>
         </ul>
         <li><a href="#res">Response Header</a></li>
+        <ul>
+          <li><a href="#X-RateLimit">X-RateLimit</a></li>
+        </ul>
       </ul>
     </aside>
 
@@ -99,8 +102,7 @@ Transfer-Encoding
         </tr>
       </table>
 
-      <h2>Header Types</h2>
-      <h3 id="req">1. Reqeust header</h3>
+      <h2 id="req">1. Request header</h2>
       <dl>
         HTTP client uses this to provide information about the request context,
         so that the server can tailor the response.
@@ -348,9 +350,51 @@ Sec-Fetch-Site: none
         </tr>
       </table>
 
-      <h4 id="res">2. Response header</h4>
+      <h2 id="res">2. Response header</h2>
+      <table>
+        <tr>
+          <th>Header Name</th>
+          <th>Meaning</th>
+          <th>Content</th>
+        </tr>
+        <tr>
+          <td id="X-RateLimit">
+            X-RateLimit-Limit<br />X-RateLimit-Remaining<br />X-RateLimit-Reset
+          </td>
+          <td>
+            X-RateLimit-Limit:60. Means the API permits up to 5 requests during
+            the current period (e.g., per minute or hour)<br />
+            X-RateLimit-Remaining:4. number of requests you have left in the
+            current rate-limit window before you get blocked.<br />
+            X-RateLimit-Reset:60. Time when the current rate-limit window resets
+            and your quota is restored.
+          </td>
+          <td>
+            <pre><code class="language-css">
+Request:
+GET /api/v1/users/42 HTTP/1.1\r\n   //Every line is terminated by \r\n
+Host: ://example.com\r\n
+User-Agent: Mozilla/5.0\r\n
+Accept: application/json\r\n
+Authorization: Bearer abc123xyz\r\n
 
-      <h4>3. Representation header</h4>
+Response:
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-RateLimit-Limit: 5
+X-RateLimit-Remaining: 4
+X-RateLimit-Reset: 60
+Date: Fri, 06 Nov 2026 07:00:00 GMT
+
+{
+  "id": 42,
+  "name": "Jane Doe"
+}</code></pre>
+          </td>
+        </tr>
+      </table>
+
+      <h2>3. Representation header</h2>
       <dl>
         describes one particular representation of a resource. Data might be
         present as XML, JSON, HTML

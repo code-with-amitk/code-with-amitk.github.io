@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Privileged Access Management (PAM)</title>
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Networking/Terms/PAM/Introduction.html"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/mermaid.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="#">Our team</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/Networking/">Back</a></li>
+        <li>
+          <form id="searchForm">
+            <input
+              type="search"
+              id="searchInput"
+              name="q"
+              placeholder="Search site"
+            />
+            <input type="submit" value="Go!" />
+          </form>
+        </li>
+      </ul>
+    </nav>
+
+    <aside class="sidebar">
+      <a href="#what">What is PAM</a>
+    </aside>
+
+    <article style="margin-left: 200px">
+      <h1 id="what">Privileged Access Management (PAM)</h1>
+      <p>
+        PAM is (software tools + policies + practices) used to secure, control,
+        monitor, and audit special high-level(root, sudo) permissions within an
+        organization.
+      </p>
+      <h1>Example how PAM works?</h1>
+      <p>
+        A Database Administrator (DBA) named Sarah who needs to fix a production
+        database using a popular PAM tool like CyberArk or HashiCorp
+        Boundary.<br />
+        Without PAM, Sarah would know the actual "root" or "admin" password and
+        log in directly. With PAM, the entire process is automated and
+        restricted.
+      </p>
+      <h3>How PAM handles Sarah's request step-by-step:</h3>
+      <p>
+        <b>1. The Request (Just-In-Time Access)</b><br />
+
+        Sarah opens her PAM User Portal on her browser. She needs to run a
+        script on Production-DB-01.<br />
+        • Instead of typing a password into the database directly, she clicks
+        "Request Access" inside the PAM software.<br />
+        • She selects her reason: "Fixing latency bug - Ticket #404".<br /><br />
+
+        <b>2. The Verification & Approval</b><br />
+
+        The PAM software checks the company's access policies.<br />
+        • Because it is a high-risk production database, the software
+        automatically triggers an approval alert to her manager's phone.<br />
+        • The manager clicks Approve. The PAM software grants Sarah access for
+        exactly 2 hours.<br /><br />
+
+        <b>3. The Invisible Login (Credential Vaulting)</b><br />
+
+        Sarah clicks "Connect" inside the PAM portal.<br />
+        • The PAM software automatically launches her database tool (like
+        pgAdmin or SQL Developer).<br />
+        • The Magic Step: The PAM software retrieves the highly complex,
+        32-character admin password from its secure digital vault and injects it
+        into the login screen behind the scenes.<br />
+        • Sarah never sees, knows, or types the password.<br /><br />
+
+        <b>4. Live Recording (Session Monitoring)</b><br />
+
+        While Sarah is running her database scripts, the PAM software acts like
+        a digital security camera.<br />
+        • It records her screen as a video.<br />
+        • It logs every single SQL command she types into a text file.<br />
+        • Security Trigger: If Sarah accidentally types a forbidden command
+        (like DROP DATABASE), the PAM software is configured to instantly
+        terminate her session.<br /><br />
+
+        <b>5. Lock Down & Rotate</b><br />
+
+        Once Sarah finishes her work and logs off (or her 2-hour window
+        expires):<br />
+        • The PAM software revokes her access.<br />
+        • The software instantly talks to Production-DB-01 and automatically
+        changes the admin password to a new, random 32-character string. The old
+        password Sarah used is now completely useless.
+      </p>
+    </article>
+
+    <script type="module" src="/scripts/mermaid-init.js"></script>
+  </body>
+</html>

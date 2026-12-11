@@ -3,9 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <title>Hash MessageDigest MAC HMAC</title>
-    <link rel="canonical" href="https://code-with-amitk.github.io/Networking/OSI-Layers/Layer-3/Security/Hash%20MAC.html" />
+    <link
+      rel="canonical"
+      href="https://code-with-amitk.github.io/Networking/OSI-Layers/Layer-3/Security/Hash%20MAC.html"
+    />
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/prism.css" />
+    <link rel="stylesheet" href="/css/mermaid.css" />
   </head>
 
   <body>
@@ -49,7 +53,9 @@
         <li>bcrypt</li>
       </ul>
       <a href="#mac">MAC</a>
-      <a href="#hmac">HMAC</a>
+      <ul>
+        <li><a href="#hmac">HMAC</a></li>
+      </ul>
     </aside>
 
     <article style="margin-left: 200px">
@@ -60,24 +66,15 @@
           >Integrity</a
         >
         <br />
-        <b>What is Hashing?</b>
-        Transforming String into FIXED-LENGTH string Value. From Hash Message
-        cannot be retrieved back. Hash function should not generate same value
-        for different input strings.<br />
+        Transforming String into FIXED-LENGTH string. From Hash Message cannot
+        be retrieved back. Hash function should not generate same value for
+        different input strings.<br />
         MD5 started producing that and hence considered broken.
       </dl>
-      <pre><code class="language-css">
-      Kumar >  | Hash Function |  > random_string
-    </code></pre>
+      <pre><code class="language-css">Kumar >  | Hash Function |  > random_string</code></pre>
 
-      <dl><strong>Why to use Hash</strong></dl>
-      <dd>
-        For security, password Hash is stored. Whenever someone enters password
-        hashes are compared.
-      </dd>
-
-      <dl><strong>How GPU can crack a Hash?</strong></dl>
-      <dd>
+      <dl>
+        <strong>How GPU can crack a Hash?</strong><br />
         GPUs are particularly effective at performing parallel computations.
         <br />
         They contain numerous cores that can execute instructions
@@ -87,31 +84,66 @@
         GPUs can test a large number of password guesses(Brute force) in
         parallel, making them much faster at trying different combinations.<br />
         But <a href="#argon">Argon2</a> hash is GPU resistant.
-      </dd>
+      </dl>
 
       <h3 id="algos">Hashing Algorithms</h3>
       <table>
         <tr>
           <th>Hash Algorithm</th>
+          <th>Published</th>
+          <th>Input Bits</th>
+          <th>Output Bits</th>
           <th>Detials</th>
         </tr>
         <tr>
           <td>SHA1, SHA0(broken)</td>
-          <td>Published: 1995. Input: 2128 bit. Output Hash(bits): 160</td>
+          <td>1995</td>
+          <td>2128</td>
+          <td>160</td>
+          <td></td>
         </tr>
         <tr>
-          <td>SHA256(not broken)</td>
-          <td>Published: 2012. Input: 2128 bit. Output Hash(bits): 256</td>
+          <td id="sha256">SHA256(not broken)</td>
+          <td>2012</td>
+          <td>2128</td>
+          <td>256</td>
+          <td>
+            It does not use any Key<br /><br />
+
+            1. Alice Writes message "Transfer $100 to Charlie"<br />
+            2. Calculate Hash. <br />
+            3. Sends to Bob. (Message + Hash)<br />
+            SHA256("Transfer $100 to Charlie") &gt; |SHA256| &gt; Hash:
+            e3b0c44298fc... (64 characters)<br />
+            4. Attacker intercepts the message. Changes 100 to 10000,
+            recalculates hash and sends.<br />
+            5. Bob calculates SHA256 Hash of Attacker's message, and cannot
+            identify someone has changed the message in middle<br />
+            <pre><code class="language-css">
+  Alice                               Attacker                        Bob
+  "Transfer $100 to Charlie" +
+  e3b0c44298fc..      ------------&gt;
+                                  "Transfer $10000 to Charlie" +
+                                  kasn121123asc..      ------------&gt;
+                                                                      Calculate hash of message
+                                                                      incomingHash = calculatedHash
+                                                                      Ok
+            </code></pre>
+          </td>
         </tr>
         <tr>
           <td>SHA3_512(Keccak)</td>
-          <td>Published: 2015. Input: 264 bit. Output Hash(bits): 512</td>
+          <td>2015</td>
+          <td>264</td>
+          <td>512</td>
+          <td></td>
         </tr>
         <tr>
           <td>MD4,MD5(broken)</td>
+          <td>2015</td>
+          <td>Infinite</td>
+          <td>128</td>
           <td>
-            Published: 2015. Input: Infinite. Output Hash(bits): 128
-            <br />
             <b>MD4 Implementation</b><br />
             <pre><code class="language-css">
 1. Take four 32-bit words, initialized to fixed constants.
@@ -138,31 +170,30 @@ if input is not 512 bit pad it
         </tr>
         <tr>
           <td>Argon2</td>
+          <td>2015</td>
+          <td>2<sup>32</sup>bytes = 4GB</td>
+          <td>Variable 32-64 bytes</td>
           <td>
             <b>How Argon2 is GPU resistant?</b><br />
-            <dd>
-              <u>1. Memory Hardness:</u><br />
-              Argon2 is a memory-hard hashing algorithm, meaning that it
-              requires a lot of memory to be computed.<br />
-              Since GPU typically have less memory available compared to CPUs.
-              As a result, even though GPUs can perform computations quickly,
-              they may struggle with the memory requirements of Argon2.
-            </dd>
-            <dd>
-              <u>2. Parallelism resistance:</u><br />
-              While GPUs excel at parallel computations, Argon2 is designed to
-              require significant serial computation as well. <br />
-              This means that even though GPUs can try many password guesses in
-              parallel, they may still be limited by the sequential nature of
-              certain parts of the Argon2 algorithm.
-            </dd>
-            <dd>
-              <u>3. Configuration parameters</u><br />
-              Argon2 allows for the adjustment of parameters(such as the memory
-              cost, time cost, and parallelism degree)<br />
-              By appropriately configuring these parameters, it's possible to
-              tune Argon2 to be less susceptible to GPU-based attacks
-            </dd>
+
+            <u>1. Argon2 is Memory Hard:</u> Means that it requires a lot of
+            memory to be computed. Since GPU typically have less memory
+            available compared to CPUs. As a result, even though GPUs can
+            perform computations quickly, they may struggle with the memory
+            requirements of Argon2.
+            <br />
+            <u>2. Parallelism resistance:</u>
+            Big part of calculations are serail. While GPUs excel at parallel
+            computations, Argon2 is designed to require significant serial
+            computation as well. This means that even though GPUs can try many
+            password guesses in parallel, they may still be limited by the
+            sequential nature of certain parts of the Argon2 algorithm.
+            <br />
+            <u>3. Configuration parameters</u> Argon2 allows for the adjustment
+            of parameters(such as the memory cost, time cost, and parallelism
+            degree). By appropriately configuring these parameters, it's
+            possible to tune Argon2 to be less susceptible to GPU-based attacks
+            <br /><br />
 
             <b>Argon2, Argon2i, Argon2id</b><br />
             <table>
@@ -195,6 +226,9 @@ if input is not 512 bit pad it
             bcrypt(based on Blowfish cipher)<br />
             Output: Fixed 60 characters
           </td>
+          <td>1999</td>
+          <td>72 bytes</td>
+          <td>60-character ASCII string</td>
           <td>
             <b>Go Code to produce bcrypt hash</b><br /><br />
             <i
@@ -286,22 +320,47 @@ Algorithm Cost  Salt (22 chars)          Hash (31 chars)
         </tr>
       </table>
 
-      <h3 id="mac">MAC</h3>
-      <dd>Examples: CMAC, SHA1-HMAC, MD5-HMAC, UMAC</dd>
+      <h1 id="mac">MAC</h1>
+      <p>Examples: CMAC, SHA1-HMAC, MD5-HMAC, UMAC</p>
       <pre><code class="language-css">
     (Message + Pvt Key) > |Hash function| > MAC
     </code></pre>
 
-      <h3 id="hmac">HMAC(Hashed MAC)</h3>
-      <dd>More complex way of calculating MAC</dd>
-      <pre><code class="language-css">
-      secret Key ->(XOR) <- Inner Pad     Secret Key-> (XOR) <- Outer Pad
-                    \/                                 \/
-                    M1                                 M2
-            |M-1| Message | M2 |      
-    </code></pre>
+      <h2 id="hmac">HMAC(Hashed MAC) (Type of MAC)</h2>
+      <h3>HMAC-SHA256</h3>
+      <p>
+        Type of MAC which uses secret cryptographic key with the
+        <a href="#sha256">SHA-256</a> to calculate Hash<br />
+        <a href="#sha256">SHA-256</a> does not maintain message integrity, how
+        HMAC-SHA256 helps? Considering same example as
+        <a href="#sha256">SHA-256</a>
+      </p>
+      <div class="mermaid-wrap">
+        <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    actor alice as Alice
+    actor attacker as Attacker
+    actor bob as Bob
+
+    Note over alice: Alice want to send "Transfer $100 to Charlie" to Bob
+    note over alice: Secret key="MySecretKey123"
+    Note over alice: Calculate Hash<br>"Transfer $100 to Charlie"+MySecretKey123<br>\/<br>|HMAC-SHA256|<br>\/<br>8f4b2c1a9e...
+    note over alice: send message+Hash to bob
+    alice->>attacker:"Transfer $100 to Charlie"+8f4b2c1a9e...
+
+    note over attacker:Modifies message<br>"Transfer $1000 to Charlie"<br>But does not know secretkey
+    note over attacker:"Transfer $1000 to Charlie"+rest123<br>\/<br>|HMAC-SHA256|<br>\/<br>ajnsjb1231...
+    attacker->>bob:"Transfer $1000 to Charlie"+ajnsjb1231...
+
+    note over bob: Bob knows the secret key<br>"MySecretKey123"
+    note over bob: Calculate Hash<br>"Transfer $1000 to Charlie"+MySecretKey123<br>\/<br>|HMAC-SHA256|<br>\/<br>yrdtui7682...
+    note over bob: Calculated Hash != Recieved Hash<br> Drop 
+              </pre>
+      </div>
     </article>
     <script src="/scripts/prism.js"></script>
     <script src="/scripts/common.js"></script>
+    <script type="module" src="/scripts/mermaid-init.js"></script>
   </body>
 </html>
